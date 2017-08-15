@@ -1,7 +1,7 @@
 Here is an example using wscat package from npm for websockets:
 
     $ npm install -g wscat
-    $ wscat -c ws://127.0.0.1:8090
+    $ wscat -c ws://127.0.0.1:8091
 
 get_account:
 ```
