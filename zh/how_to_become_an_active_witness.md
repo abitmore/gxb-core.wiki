@@ -1,25 +1,25 @@
-# 如何成为见证人节点说明文档
+# 如何成为一个出块的活跃见证人节点
 
-本文档介绍了如何在公信链网络中成为一个见证人。
+本文档介绍了如何在公信链网络中成为一个出块的活跃见证人节点。
 
 ## 流程简介
 
-1. 创建一个钱包，并启动见证人节点
-2. 导入账户和资金
+1. 部署并启动见证人节点
+2. 向钱包导入账户和资金
 3. 将账户升级为终身会员\(2000GXC\)
 4. 注册成为新的见证人\(1000GXC\)
 5. 为新的见证人投票\(10GXC\)
 6. 添加新的见证人，运行见证人节点
 
-### 1.创建一个钱包，并启动见证人节点
+### 1.部署并启动见证人节点
 
-部署推荐使用 Ubuntu 14.04 LTS系统。要保证系统正常运行，需要保证服务器系统时间正确， 推荐安装 NTP 服务端，方法是
+部署使用 Ubuntu 14.04 LTS系统。要保证系统正常运行，需要保证服务器系统时间正确， 推荐安装 NTP 服务端，方法是
 
 ```
 sudo apt-get install ntp
 ```
 
-选择其中一个下载即可。
+下载见证节点程序，选择其中一个下载即可。
 
 | 平台 | 下载地址 |
 | :--- | :--- |
@@ -30,9 +30,10 @@ sudo apt-get install ntp
 
 ```
 tar zxvf gxb_1.0.0.tar.gz
+cd gxb
 ```
 
-进入gxb目录，启动公信宝见证节点witness\_node
+启动公信宝见证节点witness\_node
 
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node \
@@ -79,9 +80,7 @@ locked >>> unlock <my_password>
 unlocked >>>
 ```
 
-电子钱包的创建完成
-
-### 2.导入账户和资金
+### 2.向钱包导入账户和资金
 
 将账户名称（所有者密钥）和包含密钥的余额导入钱包。
 
@@ -109,8 +108,6 @@ unlocked >>> upgrade_account <accountname> true
 
 ### 4.注册成为新的见证人（费用为1000GXC, 会动态调整）
 
-下面创建一个可以投票的见证对象：
-
 ```
 unlocked >>> create_witness <accountname> "url-to-proposal" true
 {
@@ -125,7 +122,7 @@ unlocked >>> create_witness <accountname> "url-to-proposal" true
     },
     "witness_account": "1.2.16",
     "url": "url-to-proposal",
-    "block_signing_key": "PUBLIC KEY",
+    "block_signing_key": "PUBLIC KEY",  //此处为见证人公钥
     "initial_secret": "00000000000000000000000000000000000000000000000000000000"
   }
 ]
@@ -136,44 +133,38 @@ unlocked >>> create_witness <accountname> "url-to-proposal" true
 }
 ```
 
-备注：“url-to-proposal” 可以为空，用于在区块中记录见证人。客户可以在显示证人名单时看到。
+备注：“url-to-proposal” 为一个url，用于在区块中记录见证人。客户可以在显示证人名单时看到。
 
 ### 5.为新的见证人投票（10GXC）
 
-用轻钱包由股东对新的见证人进行投票，并等到下一个维护间隔，即可生效。
+见证人创建完成后，由GXC股东通过轻钱包对新的见证人进行投票，并等到下一个维护间隔，即可生效。
 
 ### 6.添加新的见证人，运行见证人节点
 
-使用见证人对象`get_witness`并注意两件事情。该`id`显示在`get_global_properties`接口中的活跃见证人中，我们将需要使用`witness_node`命令行来产生区块，并用`signing_key`可以用来查找对应的私钥。
-
-运行`dump_private_keys`它列出公钥私钥对来查找私钥。
-
-警告：`dump_private_keys`将在终端上不加密地显示密钥，不要让别人窥视。
-
+查看<accountname>拥有的见证人：
 ```
 unlocked >>> get_witness <accountname>
 {
   [...]
-  "id": "1.6.10",
-  "signing_key": "GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",
+  "id": "1.6.10",   // 此处为见证人id
+  "signing_key": "GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU", // 此处为见证人公钥
   [...]
 }
 ```
 
-`id`和`signing_key`是两个重要的参数，通过这两个参数获得签名密钥的私钥：
-
+运行`dump_private_keys`它列出公钥私钥对来查找私钥。
+警告：`dump_private_keys`将在终端上不加密地显示密钥，不要让别人窥视。
 ```
 unlocked >>> dump_private_keys
 [[
   ...
   ],[
-"GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",//signing_key
-"5Jainounrsmja4JYsgEYDQxpNYmMj98FRVSPhz2R7Pg8yaZh9Ks"//private_key
+"GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",//见证人公钥
+"5Jainounrsmja4JYsgEYDQxpNYmMj98FRVSPhz2R7Pg8yaZh9Ks"// 见证人公钥对应的私钥
   ]
 ]
 ```
-
-现在需要开始运行，所以关闭钱包（ctrl-c），并关闭证人（ctrl-c），并再次运行见证人节点。
+到此为止，见证人创建成功。现在需要重新开始运行程序，所以关闭钱包（ctrl-c），并关闭证人（ctrl-c），并再次运行见证人节点。
 
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node \ 
@@ -190,8 +181,9 @@ witness-id = "1.6.10"
 private-key = ["GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",\
 "5Jainounrsmja4JYsgEYDQxpNYmMj98FRVSPhz2R7Pg8yaZh9Ks"]
 ```
+其中1.6.10为新的见证人id， private-key 指定了见证人的公私钥对。
 
-现在可以看到运行界面中显示见证人签名的区块：
+通过trusted/log/witness.log查看日志，可以看到运行界面中显示见证人签名的区块：
 
 ```
 Witness 1.6.10 production slot has arrived; generating a block now...
