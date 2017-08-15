@@ -1,5 +1,4 @@
 Welcome to the GXB-Core wiki!
 
 ### Documents
-#### zh
-#### en
+#### [zh documents](https://doc.gxb.io/core/)
