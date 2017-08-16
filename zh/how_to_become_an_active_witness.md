@@ -11,6 +11,8 @@
 5. 为新的见证人投票\(10GXC\)
 6. 添加新的见证人，运行见证人节点
 
+[note] 整个操作流程，目前需要花费手续费3010个GXC，手续费作为系统参数，由理事会动态调整。
+
 ### 1.部署并启动见证人节点
 
 部署使用 Ubuntu 14.04 LTS系统。要保证系统正常运行，需要保证服务器系统时间正确， 推荐安装 NTP 服务端，方法是
@@ -85,9 +87,10 @@ unlocked >>>
 将账户名称（所有者密钥）和包含密钥的余额导入钱包。
 
 ```
-unlocked >>> import_key <accountname> <owner wif key> true
-unlocked >>> import_balance <accountname> [<balance wif key>] true
+unlocked >>> import_key <accountname> <wif key> true
 [a transaction in json format]
+
+# 查看钱包下的账号信息
 unlocked >>> list_my_accounts
 [{
 "id": "1.2.15",
@@ -106,7 +109,7 @@ unlocked >>> upgrade_account <accountname> true
 [a transaction in json format]
 ```
 
-### 4.注册成为新的见证人（费用为1000GXC, 会动态调整）
+### 4.创建见证人，指定见证人的拥有都为你的帐户（费用为1000GXC, 会动态调整）
 
 ```
 unlocked >>> create_witness <accountname> "url-to-proposal" true
@@ -135,11 +138,11 @@ unlocked >>> create_witness <accountname> "url-to-proposal" true
 
 备注：“url-to-proposal” 为一个url，用于在区块中记录见证人。客户可以在显示证人名单时看到。
 
-### 5.为新的见证人投票（10GXC）
+### 5.由股东为新的见证人投票（10GXC）
 
 见证人创建完成后，由GXC股东通过轻钱包对新的见证人进行投票，并等到下一个维护间隔，即可生效。
 
-### 6.添加新的见证人，运行见证人节点
+### 6.查看见证人，运行见证人节点
 
 查看<accountname>拥有的见证人：
 ```
@@ -152,7 +155,7 @@ unlocked >>> get_witness <accountname>
 }
 ```
 
-运行`dump_private_keys`它列出公钥私钥对来查找私钥。
+运行`dump_private_keys`列出钱包所有的公私钥对，根据见证人公钥找到对应的私钥。
 警告：`dump_private_keys`将在终端上不加密地显示密钥，不要让别人窥视。
 ```
 unlocked >>> dump_private_keys
@@ -164,7 +167,8 @@ unlocked >>> dump_private_keys
   ]
 ]
 ```
-到此为止，见证人创建成功。现在需要重新开始运行程序，所以关闭钱包（ctrl-c），并关闭证人（ctrl-c），并再次运行见证人节点。
+到此为止，见证人创建成功，见证人id为1.6.10。
+现在需要重新开始运行程序，所以关闭钱包（ctrl-c），并关闭证人（ctrl-c），并再次运行见证人节点，带上-w指定见证人id，--private-key指定见证人公私钥。
 
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node \ 
