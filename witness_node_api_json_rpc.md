@@ -1,7 +1,7 @@
 We provide several different API's. Each API has its own ID. When running
 `witness_node`, initially two API's are available:
 
-* API 0: provides read-only access to the database
+* API 0: provides read-only access to the database, state-less querying.
 * API 1 is used to login and gain access to additional, restricted API's.
 
 Here is an example using wscat package from npm for websockets:
