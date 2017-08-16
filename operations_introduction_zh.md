@@ -1,4 +1,4 @@
-GXB-Core 中包含一系统operation, 每个operation对应一个序号，其中transfer为0，依次+1， 每个操作的含义如下：
+GXB-Core 中包含一系统operation, 每个operation对应一个序号，其中transfer为0，对应关系可参考[这里](https://github.com/gxchain/gxb-core/wiki/operations_introduction)。 每个操作的含义如下：
 
 ```
 {
