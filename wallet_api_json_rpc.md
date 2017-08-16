@@ -1,3 +1,4 @@
+The wallet (cli_wallet) requires a running full node to connect to.
 Here is an example using wscat package from npm for websockets:
 
     $ npm install -g wscat
