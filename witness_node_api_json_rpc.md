@@ -2,7 +2,7 @@ We provide several different API's. Each API has its own ID. When running
 `witness_node`, initially two API's are available:
 
 * API 0: provides read-only access to the database, state-less querying.
-* API 1 is used to login and gain access to additional, restricted API's.
+* API 1 is used to login and gain access to additional, restricted API's. You can restrict API’s to particular users by specifying an api-access file in config.ini or by using the --api-access /full/path/to/api-access.json startup node command.
 
 Here is an example using wscat package from npm for websockets:
 
