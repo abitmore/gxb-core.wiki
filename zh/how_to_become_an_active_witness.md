@@ -11,11 +11,11 @@
 5. 为新的见证人投票\(10GXC\)
 6. 添加新的见证人，运行见证人节点
 
-[note] 整个操作流程，目前需要花费手续费3010个GXC，手续费作为系统参数，由理事会动态调整。
+[note] 整个操作流程，目前需要花费矿工费3010个GXC，矿工费由理事会动态调整。
 
 ### 1.部署并启动见证人节点
 
-部署使用 Ubuntu 14.04 LTS 64位系统，内存16GB以上。要保证系统正常运行，需要保证服务器系统时间正确， 推荐安装 NTP 服务端，方法是
+部署使用 Ubuntu 14.04 LTS 64位系统，内存16GB+, 硬盘50GB。要保证系统正常运行，需要保证服务器系统时间正确， 安装 NTP 服务:
 
 ```
 sudo apt-get install ntp
@@ -25,13 +25,13 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| github | https://github.com/gxchain/gxb-core/releases/download/1.0.3/gxb_1.0.3.tar.gz |
-| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.3.tar.gz |
+| github | https://github.com/gxchain/gxb-core/releases/download/1.0.3/gxb_1.0.3c.tar.gz |
+| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.3c.tar.gz |
 
 解压程序，将程序放置你的deploy目录，然后执行命令：
 
 ```
-tar zxvf gxb_1.0.3.tar.gz
+tar zxvf gxb_1.0.3c.tar.gz
 cd gxb
 ```
 
@@ -55,7 +55,13 @@ cd gxb
 
 &表示程序后台运行
 
-完全同步区块，大约需要10分钟。通过后台日志文件witness\_node\_data\_dir/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io/)查看最新区块。区块同步完成后，可以运行命令行钱包。
+其它参数：
+--replay-blockchain 重放所有已下载的区块并重建索引，比较耗时。当意外中断后重启会强制进行，所以尽量不要强制中断。
+
+--resync-blockchain 删除所有已下载数据，重新同步区块链
+
+
+完全同步区块，大约需要30分钟。通过后台日志文件witness\_node\_data\_dir/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io/)查看最新区块。区块同步完成后，可以运行命令行钱包。
 
 #### 运行命令行钱包cli\_wallet
 
@@ -84,9 +90,10 @@ unlocked >>>
 
 ### 2.向钱包导入账户和资金
 
-将账户名称（所有者密钥）和包含密钥的余额导入钱包。
+将账户活跃权限私钥导入钱包。
 
 ```
+# <accountname> 为帐户名，<wif key> 为活跃权限私钥
 unlocked >>> import_key <accountname> <wif key> true
 [a transaction in json format]
 
@@ -102,17 +109,23 @@ unlocked >>> list_account_balances <accountname>
 XXXXXXX GXC
 ```
 
-### 3.将账户升级为终身会员（费用为2000GXC, 会动态调整）
+### 3.将账户升级为终身会员（需要支付矿工费用为2000 GXC, 由理事会动态调整）
 
 ```
-unlocked >>> upgrade_account <accountname> true
+unlocked >>> upgrade_account <accountname> GXC true
+[a transaction in json format]
+
+#如果没有GXC， 可以使用GXS支付矿工费
+unlocked >>> upgrade_account <accountname> GXS true
 [a transaction in json format]
 ```
 
-### 4.创建见证人，指定见证人的拥有都为你的帐户（费用为1000GXC, 会动态调整）
+[note] 矿工费用于网络记帐，系统会将收到的矿工费奖励给出块的见证人。
+### 4.建见证人，指定见证人的拥有者为你的帐户（需要支付矿工费用为1000 GXC, 由理事会动态调整）
 
 ```
-unlocked >>> create_witness <accountname> "url-to-proposal" true
+#如果你没有GXC，可以使用GXS支付矿工费，将参数GXC改为GXS即可
+unlocked >>> create_witness <accountname> "url-to-proposal" GXC true
 {
   "ref_block_num": 139,
   "ref_block_prefix": 3692461913,
@@ -137,10 +150,11 @@ unlocked >>> create_witness <accountname> "url-to-proposal" true
 ```
 
 备注：“url-to-proposal” 为一个url，用于在区块中记录见证人。客户可以在显示证人名单时看到。
+"url-to-proposal"指定一个网页链接，可以介绍见证人相关信息，比如机器配置、个人信息以及对社区的贡献和影响力等等，可以更好的在社区拉票。
 
 ### 5.由股东为新的见证人投票（10GXC）
 
-见证人创建完成后，由GXC股东通过轻钱包对新的见证人进行投票，并等到下一个维护间隔，即可生效。
+见证人创建完成后，由GXC股东通过轻钱包对新的见证人进行投票，票数高的成为见证人，并等到下一个维护间隔（目前为1个小时），即可出块并获得奖励。
 
 ### 6.查看见证人，运行见证人节点
 
@@ -193,6 +207,3 @@ private-key = ["GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",\
 Witness 1.6.10 production slot has arrived; generating a block now...
 Generated block #367 with timestamp 2017-08-05T20:46:30 at time 2017-08-05T20:46:30
 ```
-
-
-
