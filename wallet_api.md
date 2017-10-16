@@ -26,9 +26,10 @@ response:
 ```
 
 
-get_account_history:
+get_account_history_by_operations:
 
 ```
+# unlock wallet first
 $ curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "id": 1}' http://127.0.0.1:8091/rpc
 
 {"id":1,"jsonrpc":"2.0","result":null}
