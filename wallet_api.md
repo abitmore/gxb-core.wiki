@@ -7,7 +7,9 @@ get_account:
 
 ```
 $ curl --data '{"jsonrpc": "2.0", "method": "get_account", "params": ["1.2.0"], "id": 2}' http://127.0.0.1:8091/rpc
+
 response: 
+
 {"id":2,"jsonrpc":"2.0","result":{"id":"1.2.0","membership_expiration_date":"1969-12-31T23:59:59","merchant_expiration_date":"1970-01-01T00:00:00","datasource_expiration_date":"1970-01-01T00:00:00","data_transaction_member_expiration_date":"1970-01-01T00:00:00","registrar":"1.2.0","referrer":"1.2.0","lifetime_referrer":"1.2.0","merchant_auth_referrer":"1.2.0","datasource_auth_referrer":"1.2.0","network_fee_percentage":2000,"lifetime_referrer_fee_percentage":8000,"referrer_rewards_percentage":0,"name":"committee-account","owner":{"weight_threshold":1,"account_auths":[],"key_auths":[],"address_auths":[]},"active":{"weight_threshold":249866,"account_auths":[["1.2.6",45430],["1.2.7",45430],["1.2.8",45430],["1.2.9",45430],["1.2.10",45430],["1.2.11",45430],["1.2.12",45430],["1.2.13",45430],["1.2.14",45430],["1.2.15",45430],["1.2.16",45430]],"key_auths":[],"address_auths":[]},"options":{"memo_key":"GXC1111111111111111111111111111111114T1Anm","voting_account":"1.2.5","num_witness":0,"num_committee":0,"votes":[],"extensions":[]},"statistics":"2.6.0","whitelisting_accounts":[],"blacklisting_accounts":[],"whitelisted_accounts":[],"blacklisted_accounts":[],"owner_special_authority":[0,{}],"active_special_authority":[0,{}],"top_n_control_flags":0}}
 
 ```
@@ -20,6 +22,22 @@ $ curl --data '{"jsonrpc": "2.0", "method": "get_block", "params": ["1734131"], 
 response:
 
 {"id":3,"jsonrpc":"2.0","result":{"previous":"001a75f263b534ed126b1578229dbaf5951d90b5","timestamp":"2017-08-16T18:07:49","witness":"1.6.6","transaction_merkle_root":"0000000000000000000000000000000000000000","extensions":[],"witness_signature":"1f2db6deb4c8b7ca9c90e8eafa48af9eb643022ffd43d835ac6d96ee6480d03faf439693c58c501a14142296fbf2743b45f74c8aa0e3f9c3d1b14119428860b32a","transactions":[],"block_id":"001a75f3fe4fc95b7bde117cb34fe3924d9c3183","signing_key":"GXC6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV","transaction_ids":[]}}
+
+```
+
+
+get_account_history:
+
+```
+$ curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "id": 1}' http://127.0.0.1:8091/rpc
+
+{"id":1,"jsonrpc":"2.0","result":null}
+
+$ curl --data '{"jsonrpc": "2.0", "method": "get_account_history_by_operations", "params": ["1.2.17", [0,1], 1, 5], "id": 2}' http://127.0.0.1:8091/rpc
+
+{"id":2,"jsonrpc":"2.0","result":{"total_without_operations":5,"details":[{"memo":"第1笔钱","description":"Transfer 500000 GXC from nathan to init0 -- Memo: 第1笔钱   (Fee: 1.89843 GXC)","op":{"id":"1.11.4","op":[0,{"fee":{"amount":189843,"asset_id":"1.3.0"},"from":"1.2.17","to":"1.2.6","amount":{"amount":"50000000000","asset_id":"1.3.0"},"memo":{"from":"GXC6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV","to":"GXC6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV","nonce":"18376185717943059995","message":"99eaca65bd6deb3148a52b5b4587b303"},"extensions":[]}],"result":[0,{}],"block_num":42,"trx_in_block":1,"op_in_trx":0,"virtual_op":49},"transaction_id":"2bcdb1e2bf48d2f31a769b5e0b70842df9dbb384"},{"memo":"第1笔钱","description":"Transfer 1000000 GXC from nathan to test456 -- Memo: 第1笔钱   (Fee: 1.89843 GXC)","op":{"id":"1.11.3","op":[0,{"fee":{"amount":189843,"asset_id":"1.3.0"},"from":"1.2.17","to":"1.2.18","amount":{"amount":"100000000000","asset_id":"1.3.0"},"memo":{"from":"GXC6MRyAjQq8ud7hVNYcfnVPJqcVpscN5So8BhtHuGYqET5GDW5CV","to":"GXC6ikt5hsnX8bMGAmJnKmcJ8Cha952GBHnQeyCDhP57yJipvbLyQ","nonce":"7279316236102149689","message":"76ca6d7119b996959cd83b7ea4eb7d29"},"extensions":[]}],"result":[0,{}],"block_num":42,"trx_in_block":0,"op_in_trx":0,"virtual_op":48},"transaction_id":"83ec572e88999ca8f183cd4e8e54726822f640f1"}]}}
+
+$ curl --data '{"jsonrpc": "2.0", "method": "get_account_history_by_operations", "params": ["1.2.17", [0,1], 6, 5], "id": 2}' http://127.0.0.1:8091/rpc
 
 ```
 
