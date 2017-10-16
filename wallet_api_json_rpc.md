@@ -17,7 +17,6 @@ get_block:
 < {"id":2,"result":{"previous":"001a75f2eb95b9680ec60999dddd3ca576f75ea0","timestamp":"2017-08-14T09:34:54","witness":"1.6.15","transaction_merkle_root":"a79e5c6ab55ede9f642dffbf8fd84ac60a0663aa","extensions":[],"witness_signature":"207779af833bfcaf30b0cd05f58cd7fb48da8610a3696b10c03e2fae4b47c2d02675e43db499d4fd49644101fa3cbbbcf1db3f20bd4e8109d54f8ee4e9d52a9f06","transactions":[{"ref_block_num":30194,"ref_block_prefix":1756993003,"expiration":"2017-08-14T09:35:09","operations":[[0,{"fee":{"amount":9493,"asset_id":"1.3.1"},"from":"1.2.3569","to":"1.2.2999","amount":{"amount":10000,"asset_id":"1.3.1"},"memo":{"from":"GXC7Mg7KTPVq95FEwQyfUBzsPJuLLwQ4hnQZ8njUvhzk5gDauvPBT","to":"GXC5yRwAseZhPBorMmxXhQvmvsDzoJJbQnau5fFboGr5V2zGZPWsk","nonce":"384692041497080","message":"1d9adbca0094f188b4ac6c79bb8d0a20"},"extensions":[]}]],"extensions":[],"signatures":["1f48a49aed8a1fa3585765217a16ece94aafc7c338b0d213a0c63a775d0b87c5705c376e72f643a35fb0b29b096c68ac75c21f10f06aba93d209f5e049dd4dbd35"],"operation_results":[[0,{}]]}],"block_id":"001a75f3601424572f2c8eefc779f352705845e1","signing_key":"GXC5518RfYofDn3bWEHhNss7PSez965VtUaiQWRmJMrMq8KE9miuL","transaction_ids":["5ee8bbeace5e0860e080a61919132e0273b3a0a1"]}}
 ```
 
-
 ### Use JSON-RPC
 
 We can do the same thing using an HTTP client such as curl for API's.
@@ -27,3 +26,8 @@ curl --data '{"jsonrpc": "2.0", "method": "get_account", "params": ["1.2.0"], "i
 curl --data '{"jsonrpc": "2.0", "method": "get_block", "params": ["1734131"], "id": 3}' http://127.0.0.1:8091/rpc
 
 ```
+### Wallet API Calls
+#### General Calls
+
+* help()
+    Returns a list of all commands supported by the wallet API.
