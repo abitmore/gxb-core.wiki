@@ -1,5 +1,5 @@
 ## API Usage
-### How to Run and Use the Cli-Wallet
+### use wscat call
 The wallet (cli_wallet) requires a running full node to connect to.
 Here is an example using wscat package from npm for websockets:
 
@@ -17,7 +17,7 @@ get_block:
 < {"id":2,"result":{"previous":"001a75f2eb95b9680ec60999dddd3ca576f75ea0","timestamp":"2017-08-14T09:34:54","witness":"1.6.15","transaction_merkle_root":"a79e5c6ab55ede9f642dffbf8fd84ac60a0663aa","extensions":[],"witness_signature":"207779af833bfcaf30b0cd05f58cd7fb48da8610a3696b10c03e2fae4b47c2d02675e43db499d4fd49644101fa3cbbbcf1db3f20bd4e8109d54f8ee4e9d52a9f06","transactions":[{"ref_block_num":30194,"ref_block_prefix":1756993003,"expiration":"2017-08-14T09:35:09","operations":[[0,{"fee":{"amount":9493,"asset_id":"1.3.1"},"from":"1.2.3569","to":"1.2.2999","amount":{"amount":10000,"asset_id":"1.3.1"},"memo":{"from":"GXC7Mg7KTPVq95FEwQyfUBzsPJuLLwQ4hnQZ8njUvhzk5gDauvPBT","to":"GXC5yRwAseZhPBorMmxXhQvmvsDzoJJbQnau5fFboGr5V2zGZPWsk","nonce":"384692041497080","message":"1d9adbca0094f188b4ac6c79bb8d0a20"},"extensions":[]}]],"extensions":[],"signatures":["1f48a49aed8a1fa3585765217a16ece94aafc7c338b0d213a0c63a775d0b87c5705c376e72f643a35fb0b29b096c68ac75c21f10f06aba93d209f5e049dd4dbd35"],"operation_results":[[0,{}]]}],"block_id":"001a75f3601424572f2c8eefc779f352705845e1","signing_key":"GXC5518RfYofDn3bWEHhNss7PSez965VtUaiQWRmJMrMq8KE9miuL","transaction_ids":["5ee8bbeace5e0860e080a61919132e0273b3a0a1"]}}
 ```
 
-### Use JSON-RPC
+### Use http call
 
 We can do the same thing using an HTTP client such as curl for API's.
 
@@ -27,41 +27,38 @@ curl --data '{"jsonrpc": "2.0", "method": "get_block", "params": ["1734131"], "i
 
 ```
 ### Wallet API Calls
-#### General Calls
 
-##### 1. set\_password
+##### 1. set_password
 
-####### Sets a new password on the wallet. The wallet must be either ‘new’ or ‘unlocked’ to execute this command.
-####### usage: set\_password new\_password
+Sets a new password on the wallet. The wallet must be either ‘new’ or ‘unlocked’ to execute this command.
+###### usage: set\_password my\_new_password
 
-####### parameters ：
+###### parameters ：
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| new\_password | a new password on the wallet |
+| new_password | a new password on the wallet |
 
-####### example：
+###### example：
 
 ```
-unlocked >>> set_password my_password
+unlocked >>> set_password my_new_password
 null
-
-locked >>>
 ```
 
-##### 2. unlock
+###### 2. unlock
 
-####### 说明：解锁钱包，如果钱包已经是unlocked状态，执行unlock后仍然是unlocked状态
+Unlocks the wallet.
+The wallet remain unlocked until the lock is called or the program exits.
 
-####### usage: unlock my\_password
+###### usage: unlock my\_password
 
-####### 参数：
-
-| parameters |  explanations |
+###### parameters
+| parameters | explanations |
 | :--- | :--- |
-| my\_password | 钱包密码 |
+| my_password | the password previously set with set_password |
 
-####### 示例：
+###### example：
 
 ```
 locked >>> unlock my_password
@@ -70,157 +67,150 @@ null
 unlocked >>>
 ```
 
-##### 3. import\_key
+###### 3. import\_key
 
-####### 说明：将帐户的私钥导入到钱包
+Imports the private key for an existing account.
+The private key must match either an owner key or an active key for the named account.
 
-####### usage: import\_key account\_name\_or\_id wif\_private\_key true
+###### usage: import\_key account\_name\_or\_id wif\_private\_key true
 
-####### 参数：
+###### parameters：
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| account\_name\_or\_id | 帐户名或者帐户id |
-| wif\_private\_key | 帐户私钥 |
-| true | true表示执行 |
+| account\_name\_or\_id | the account owning the key |
+| wif\_private\_key | the private key in WIF format |
+| true |  default true |
 
-##### 4. dump\_private\_keys
+###### 4. dump_private_keys
 
-####### 说明：打印钱包拥有的所有公私钥对
+Dumps all private keys owned by the wallet.
+The keys are printed in WIF format. You can import these keys into another wallet using import_key()
 
-####### usage: dump\_private\_keys
+###### usage: dump\_private\_keys
 
-####### 参数: 无
+###### 5. get\_account
 
-####### 
+Returns information about the given account.
 
-##### 5. get\_account
+###### usage: get\_account account\_name\_or\_id
 
-####### 说明：查询指定帐户信息，参数可以为帐户名或者帐户id
+###### parameters: account\_name\_or\_id
 
-####### usage: get\_account account\_name\_or\_id
-
-####### 参数: account\_name\_or\_id
-
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| account\_name\_or\_id | 帐户名或id |
+| account\_name\_or\_id | the name or id of the account to provide information about |
 
-####### 
 
-##### 6.  list\_account\_balances
+###### 6.  list\_account\_balances
 
-####### 说明：查询帐户余额
+List the balances of an account. Each account can have multiple balances, one for each type of asset owned by that account. The returned list will only contain assets for which the account has a nonzero balance
 
-####### usage: list\_accounts\_balances account\_name\_or\_id
+###### usage: list\_accounts\_balances account\_name\_or\_id
 
-####### 参数: account\_name\_or\_id
+###### parameters: account\_name\_or\_id
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| account\_name\_or\_id | 帐户名或者帐户id |
+| account\_name\_or\_id | the name or id of the account whose balances you want |
 
-##### 7.  get\_account\_history
+###### 7.  get\_account\_history
 
-####### 说明：查询帐户最近的交易记录
+Returns the most recent operations on the named account.
+This returns a list of operation history objects, which describe activity on the account.
 
-####### usage: get\_account\_history account\_name\_or\_id limit\_num
+###### usage: get\_account\_history account\_name\_or\_id limit\_num
 
-####### 参数：account\_name\_or\_id, limit\_num
+###### parameters：account\_name\_or\_id, limit\_num
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| account\_name\_or\_id | 帐户名或者帐户id |
-| limit\_num | 最多显示最近limit\_num条交易记录 |
+| account\_name\_or\_id | the name or id of the account |
+| limit\_num | the number of entries to return (starting from the most recent) |
 
-##### 8.  get_account_history_by_operations
+###### 8.  get_account_history_by_operations
 
-####### 说明：查询帐户最近的交易记录，返回结果包含txID
+Returns the most recent operations on the named account. txID will be included in returned transactions.
 
-####### usage: get_account_history_by_operations account_name_or_id [0,1,2] limit\_num
+###### usage: get_account_history_by_operations account_name_or_id [0,1,2] limit\_num
 
-####### 参数：account_name_or_id [operations] limit\_num
+###### parameters：account_name_or_id [operation ids] start limit\_num
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| account\_name\_or\_id | 帐户名或者帐户id |
-| [operations] | 只返回operations指定的交易操作，比如[0]表示转帐，多个operation用逗号隔开 |
-| limit\_num | 最多显示最近limit\_num条交易记录 |
+| account\_name\_or\_id | the name or id of the account |
+| [operations] | operation ids, for example, [0] stands for transfer operation |
+| start | start sequnence num, 1 stands for the earliest operation  |
+| limit\_num | the number of entries to return（starting from start） |
 
-##### 9. transfer
+###### 9. transfer
 
-####### 说明：转帐操作
+Transfer an amount from one account to another.
 
-####### usage: transfer gxb1 gxb2 100 GXS "transfer memo" true
+###### usage: transfer gxb1 gxb2 100 GXS "transfer memo" true
 
-####### 参数：from\_account to\_account amount GXS "memo" BROADCAST
+###### parameters：from\_account to\_account amount GXS "memo" BROADCAST
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| from\_account | 转帐发起帐户 |
-| to\_account | 转帐接收帐户 |
-| amount | 转帐数目 |
-| GXS | 转帐资产,GXS表示公信股 |
-| memo | 转帐备注，交易所用户充值时需要填写备注 |
-| true | true表示真正执行 |
+| from\_account | the name or id of the account sending the funds |
+| to\_account | the name or id of the account receiving the funds |
+| amount | the amount to send  |
+| GXS | the symbol or id of the asset to send, GXS stands for GxShares |
+| memo | a memo to attach to the transaction |
+| true | true to broadcast the transaction on the network |
 
-##### 10.  transfer2
+###### 10.  transfer2
 
-####### 说明：转帐操作，参数同transfer, 返回结果中包含当前交易的id
+This method works just like transfer, except it always broadcasts and returns the transaction ID along with the
+signed transaction.
 
-####### usage: transfer2 gxb1 gxb2 100 GXS "transfer memo" true
+###### usage: transfer2 gxb1 gxb2 100 GXS "transfer memo" true
 
-####### 参数：from\_account to\_account amount GXS "memo" BROADCAST
+###### parameters：from\_account to\_account amount GXS "memo" BROADCAST
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| from\_account | 转帐发起帐户 |
-| to\_account | 转帐接收帐户 |
-| amount | 转帐数目 |
-| GXS | 转帐资产,GXS表示公信股 |
-| memo | 转帐备注，交易所用户充值时需要填写备注 |
-| true | true表示真正执行 |
+| from\_account | the name or id of the account sending the funds |
+| to\_account | the name or id of the account receiving the funds |
+| amount | the amount to send  |
+| GXS | the symbol or id of the asset to send, GXS stands for GxShares |
+| memo | a memo to attach to the transaction |
+| true | true to broadcast the transaction on the network |
 
-##### 11. get\_block
+###### 11. get\_block
 
-####### 说明：获取指定区块信息
+Retrieve a full, signed block.
 
-####### usage: get\_block block\_num
+###### usage: get\_block block\_num
 
-####### 参数：block\_num
+###### parameters：block\_num
 
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| block\_num | 区块号 |
+| block\_num | Height of the block to be returned |
 
-##### 12. info
+###### 12. info
 
-####### 说明：获取区块链信息，可以用此命令查询最新区块高度
+Returns info such as client version, git version of graphene/fc, version of boost, openssl.
 
-####### usage: info
+###### usage: info
 
-####### 参数：无
 
-####### 
+###### 13. help
 
-##### 13. help
+Returns a list of all commands supported by the wallet API.
 
-####### 说明：帮助命令，此命令会返回钱包支持的所有接口
+###### usage: help
 
-####### usage: help
+###### 14. gethelp
 
-####### 参数：无
+Returns detailed help on a single API command.
 
-####### 
+###### usage: gethelp command
 
-##### 14. gethelp
+###### parameters：command
 
-####### 说明：帮助命令，查看指定钱包命令的调用方法
-
-####### usage: gethelp command
-
-####### 参数：command
-
-| parameters |  explanations |
+| parameters | explanations |
 | :--- | :--- |
-| command | 查询的命令行接口 |
+| command | the name of the API command you want help with |
