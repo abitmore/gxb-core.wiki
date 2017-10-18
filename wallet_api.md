@@ -148,7 +148,7 @@ This returns a list of operation history objects, which describe activity on the
 
 Returns the most recent operations on the named account. txID will be included in returned transactions.
 
-###### usage: get_account_history_by_operations account_name_or_id [0,1,2] limit\_num
+###### usage: get_account_history_by_operations account_name_or_id [0,1,2] start limit\_num
 
 ###### parameters：account_name_or_id [operation ids] start limit\_num
 
