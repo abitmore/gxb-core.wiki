@@ -27,3 +27,5 @@ $ curl --data '{"jsonrpc": "2.0", "method": "get_accounts", "params": [["1.2.0"]
 ```
 
 Since restricted APIs requires login, they is **only** accessible over the websocket RPC. However, to monitor incoming deposits, we only need API 0.
+
+More witness_node api, see [here] (https://github.com/gxchain/gxb-core/blob/dev_master/libraries/app/include/graphene/app/database_api.hpp)
