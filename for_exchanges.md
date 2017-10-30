@@ -12,7 +12,7 @@ The interface instructions of GXShares are the same as Bitshares,  two component
 
   * Install 64-bit Ubuntu 14.04 LTS (recommended)
 
-* Current package of the GXB-Core software for ubuntu 14.04 LTS 64bit, download from [ here](https://github.com/gxchain/gxb-core/releases/download/1.0.3/gxb_1.0.3d.tar.gz). Or build from the sources according to [Building from Sources](https://github.com/gxchain/gxb-core/wiki/BUILD_UBUNTU) .
+* Current package of the GXB-Core software for ubuntu 14.04 LTS 64bit, download from [ here](https://github.com/gxchain/gxb-core/releases). Or build from the sources according to [Building from Sources](https://github.com/gxchain/gxb-core/wiki/BUILD_UBUNTU) .
 
 * Environmental preparation. Ubuntu system recommended to install NTP server, the method is:
 
@@ -50,7 +50,7 @@ witness_node executable options：
 --track-account arg
 
 # Keep only those operations in memory that are related to account history tracking
---partial-operations arg  
+--partial-operations arg
 
 # Maximum number of operations per account will be kept in memory
 --max-ops-per-account arg
@@ -75,7 +75,7 @@ cli_wallet executable options:
 --data-dir arg
 
 # specifies witness_node server websocket RPC endpoint
--s arg  
+-s arg
 
 # specifies endpoint for wallet websocket RPC to listen on
 -r arg
