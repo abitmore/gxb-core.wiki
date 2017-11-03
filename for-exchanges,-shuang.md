@@ -399,7 +399,7 @@ Each transfer could use a memo for differentiate customers, exchanges could set 
 2. Transfer fee
 The total fee is comprised of basic fee + memo fee. The basic fee is 0.05 GXS, memo fee is depend on the byte length of memo, which is 0.5GXS/`KB`. Transfer fee: `0.05 + 0.5*(KBs of memo) GXS , Transfer fee is between 0.05 and 0.15 GXS, suppose memo length is less than 100 byte.
 3. If exchange provide the memo is 1234567, user may input "my memo is 1234567!" Exchange should be prepared about this circumstance.
-4. Memo like GXS123456 is not recommended.**There is no limitation for the length and content of memo, but we recommend the length of memo > 10, and start with digit**
+4. Memo like GXS123456 is not recommended. **There is no limitation for the length and content of memo, but we recommend the length of memo > 10, and start with digit.**
 5. Wallet json rpc API, account name should be lower case instead of upper case.
 6. **Customer support for user deposit problem**: Ask the user to provide txID, which could make sure the uniqueness of deposit. Attention：**exchange should save txID that used by support staff, each txID could only be used for credit once. Please be wary about scammers use different account but same txID for claiming deposit.
 7. There are serveral asset in the system, id(asset_id)1.3.1 is for GXS. When monitoring user deposit, one must make sure the asset\_id is 1.3.1.
