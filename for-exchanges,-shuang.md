@@ -215,8 +215,6 @@ After start above commands, press "enter", then input "exit" at shell to exit te
 
 Besides command-line interface, cli\_wallet provides JSON RPC interface. when wallet turn on http rpc API service, which is same as input command in wallet. Call through wscat or use http client\(for instance, curl\).
 
-其中method 传入命令名，params 数组传入参数清单\(无参数时，params传空数组\)， id为请求的标识，返回结果中的id和请求id一致。如果执行成功，结果会有 result ，否则会有 error
-
 cli_wallet provides three API for check historical transactions：get_account_history, get_relative_account_history, and get_account_history_by_operations. get_account_history_by_operations will return transaction id(txID). More information for these three API, check[wallet api documentation](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
 Take get_account_history_by_operations for example as follows：
 1. Unlock wallet.
