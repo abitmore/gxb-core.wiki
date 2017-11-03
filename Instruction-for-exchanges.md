@@ -216,8 +216,9 @@ After start above commands, press "enter", then input "exit" at shell to exit te
 
 Besides command-line interface, cli\_wallet provides JSON RPC interface. when wallet turn on http rpc API service, which is same as input command in wallet. Call through wscat or use http client\(for instance, curl\).
 
-cli_wallet provides three API for check historical transactions：get_account_history, get_relative_account_history, and get_account_history_by_operations. get_account_history_by_operations will return transaction id(txID). More information for these three API, check [wallet api documentation](https://github.com/gxchain/gxb-core/wiki/wallet_api)
-Take get_account_history_by_operations for example as follows：
+cli_wallet provides three API for check historical transactions：get_account_history, get_relative_account_history, and get_account_history_by_operations. get_account_history_by_operations will return transaction id(txID). More information for these three API, check [wallet api documentation](https://github.com/gxchain/gxb-core/wiki/wallet_api).
+
+Take get_account_history_by_operations for example, as follows：
 1. Unlock wallet.
 2. Check account id by account name.
 3. Use account id to check historical transactions.
