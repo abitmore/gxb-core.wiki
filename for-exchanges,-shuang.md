@@ -12,11 +12,11 @@ Connect witness_node through websocket and managing wallet files. Supporting tra
 
 ## II. System requirements
 
-Ubuntu 14.04 LTS 64-bit
-RAM: 8GB.
-Free hard disk space: 50GB.
-Dependency Package: not required
-witness_node require system calibrate current time, NTP service need to be installed：
+* Ubuntu 14.04 LTS 64-bit
+* RAM: 8GB.
+* Free hard disk space: 50GB.
+* Dependency Package: not required
+* witness_node require system calibrate current time, NTP service need to be installed：
 
 ```bash
 sudo apt-get install ntp
