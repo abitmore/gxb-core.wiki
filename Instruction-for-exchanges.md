@@ -363,7 +363,7 @@ return：
 }
 ```
 
-## V. Common problems
+## V. Problems and solutions
 1. **Error in block synchronization**
 
    Check: trusted\_node/logs/witness.log, if continue errors occured, e.g."unlinkable block", "block does not link to known chain", which means error in block synchronization.
