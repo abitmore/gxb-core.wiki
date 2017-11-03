@@ -24,11 +24,11 @@ sudo apt-get install ntp
 ## III. Deploy and start
 ### 1. Download installation package 
 
-Choose either link below to install
+Choose either link to install.
 
-|github| https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171031.tar.gz|
+|github| https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171031.tar.gz  |
 
-|Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171031.tar.gz|
+|Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171031.tar.gz  |
 
 
 ### 2. Unzip package
