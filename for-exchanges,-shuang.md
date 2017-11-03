@@ -27,6 +27,7 @@ sudo apt-get install ntp
 Choose either link below to install
 
 |github| https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171031.tar.gz |
+
 |Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171031.tar.gz |
 
 
@@ -146,7 +147,7 @@ info
  # head_block_age denotes the updated blocktime, 3 seconds for each block
  # participation denotes the participation rate of the witnesses, participation rate must above 70.
 ```
-For more cli_wallet API, check[wallet api documentation](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)。
+For more cli_wallet API, check[wallet api documentation](https://github.com/gxchain/gxb-core/wiki/wallet_api)。
 
 ### 5. Use command-line wallet cli_wallet, import private key
 
@@ -215,7 +216,7 @@ After start above commands, press "enter", then input "exit" at shell to exit te
 
 Besides command-line interface, cli\_wallet provides JSON RPC interface. when wallet turn on http rpc API service, which is same as input command in wallet. Call through wscat or use http client\(for instance, curl\).
 
-cli_wallet provides three API for check historical transactions：get_account_history, get_relative_account_history, and get_account_history_by_operations. get_account_history_by_operations will return transaction id(txID). More information for these three API, check[wallet api documentation](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
+cli_wallet provides three API for check historical transactions：get_account_history, get_relative_account_history, and get_account_history_by_operations. get_account_history_by_operations will return transaction id(txID). More information for these three API, check[wallet api documentation](https://github.com/gxchain/gxb-core/wiki/wallet_api)
 Take get_account_history_by_operations for example as follows：
 1. Unlock wallet.
 2. Check account id by account name.
