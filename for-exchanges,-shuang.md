@@ -1,6 +1,6 @@
 # For Exchanges
 
-## 1. Introduction
+## I. Introduction
 
 Connect GXB wallet to exchanges is same as bitshares(BTS),both witness_node and cli_wallet are required to run.
 
@@ -10,7 +10,7 @@ Connect GXChain in a peer-to-peer manner, receiving updated block from the netwo
 cli_wallet
 Connect witness_node through websocket and managing wallet files. Supporting transaction signature, broadcast through witness_node, and provide API via http rpc for other progarms.
 
-## 2.System requirements
+## II. System requirements
 
 Ubuntu 14.04 LTS 64-bit
 RAM: 8GB.
@@ -21,7 +21,7 @@ witness_node require system calibrate current time, NTP service need to be insta
 ```bash
 sudo apt-get install ntp
 ```
-## 3. Deploy and start
+## III. Deploy and start
 ### 1. Installation package download
 
 Choose either link below to install
@@ -211,7 +211,7 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 After start above commands, press "enter", then input "exit" at shell to exit terminal. Output from control panel is redirect to wallet.out
 
 
-## 4. Check historical transaction and top-up monitor
+## IV. Check historical transaction and top-up monitor
 #### Check historical transaction, and get txID of transaction.
 
 Besides command-line interface, cli\_wallet provides JSON RPC interface. when wallet turn on http rpc API service, which is same as input command in wallet. Call through wscat or use http client\(for instance, curl\).
@@ -362,7 +362,7 @@ return：
 }
 ```
 
-## 5. Common problems
+## V. Common problems
 1. **Error in block synchronization**
 
    Check: trusted\_node/logs/witness.log, if continue errors occured, e.g."unlinkable block", "block does not link to known chain", which means error in block synchronization.
@@ -393,7 +393,7 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log
 ```
 7. We recommend to use startup script (account id should be changed in script)： [witness_nodes startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh) and [cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
 
-## 6 Attention
+## VI. Attention
 1. Deposit
 Each transfer could use a memo for differentiate customers, exchanges could set memo style themselves. Memo is encrypted, only sender and receiver could decrypt memo.
 2. Transfer fee
