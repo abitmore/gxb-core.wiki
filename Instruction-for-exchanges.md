@@ -374,7 +374,7 @@ return：
 
    2. Add --resync-blockchain in startup Commands instead of delete trusted\_node, system will re-synchronize blocks.
 
-2. **How to safely close witness\_node**
+2. **How to exit witness\_node safely**
 
    1. If witness\_node is not running at background, press Ctrl + C, then wait the system saves data from the RAM and close automatically.
    2. If witness\_node is running at background, execute `kill -s SIGINT $(pgrep witness_node)`,then wait the system saves data from the RAM and close automatically. One should not use kill -9, or index will be rebuild next, which slow down the startup nexttime.
