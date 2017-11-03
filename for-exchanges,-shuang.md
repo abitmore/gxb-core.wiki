@@ -382,7 +382,7 @@ return：
 3. After restart witness\_node, one should restart cli\_wallet. Reason: when cli\_wallet is running at background, it will not close automatically. Method to close cli\_wallet:  
    `kill -s SIGINT $(pgrep cli_wallet)`
 
-4. If system close abnormally, it may rebuild indexes when restart, which slows down startup. If witness\_node abnormal, restart with --replay-blockchain ，即手工触发重建索引。
+4. If system close abnormally, it may rebuild indexes when restart, which slows down startup. If witness\_node abnormal, restart with --replay-blockchain (rebuild indexes manually)
 
 5. After restart witness\_node, cli\_wallet should be restarted as well. If cli\_wallet is running at background, cli\_wallet will not close when witness\_node closed.
 6. **cli_wallet shut down**
