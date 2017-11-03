@@ -22,12 +22,11 @@ witness_node require system calibrate current time, NTP service need to be insta
 sudo apt-get install ntp
 ```
 ## III. Deploy and start
-### 1. Installation package download
+### 1. Download installation package 
 
 Choose either link below to install
 
 |github| https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171031.tar.gz |
-
 |Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171031.tar.gz |
 
 
