@@ -394,25 +394,28 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log
 7. We recommend to use startup script (account id should be changed in script)： [witness_nodes startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh) and [cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
 
 ## 6 Attention
-1. 用户充值。每笔转账可以带一个备注，交易所通过这个备注来区分是哪个用户的充值。具体备注与交易所用户关联关系，请交易所自行设定。备注是加密的，只有转帐双方才可以解密。
-2. 转帐手续费问题。转帐的手续费由2部分组成：基本手续费 + memo费用，其中基本手续费为0.05GXS, memo费用按总字节长度收费，0.5GXS/`KB`。一次转帐手续费计算：`0.05 + 0.5*(KBs of memo) GXS ， 取KB时截断取整`。 带备注的转帐，手续费一般在[0.05, 0.15] GXS之间(假设备注长度不超过100字节)。
-3. 交易所查询交易历史，处理用户充值时，需要处理用户充值时填入memo的特殊情况。比如交易所提供给用户的memo是1234567，而用户充值填写的memo是"我的memo是1234567!"，类似情况需要考虑。
+1. Deposit
+Each transfer could use a memo for differentiate customers, exchanges could set memo style themselves. Memo is encrypted, only sender and receiver could decrypt memo.
+2. Transfer fee
+The total fee is comprised of basic fee + memo fee. The basic fee is 0.05 GXS, memo fee is depend on the byte length of memo, which is 0.5GXS/`KB`. Transfer fee: `0.05 + 0.5*(KBs of memo) GXS , Transfer fee is between 0.05 and 0.15 GXS, suppose memo length is less than 100 byte.
+3. If exchange provide the memo is 1234567, user may input "my memo is 1234567!" Exchange should be prepared about this circumstance.
 4. Memo like GXS123456 is not recommended.**There is no limitation for the length and content of memo, but we recommend the length of memo > 10, and start with digit**
-5. 钱包的json rpc接口，帐户名需要传入小写，不能有大写字母。用户提现到公信宝钱包时，需要将绑定的帐户名转为小写。
-6. .**人工处理用户充值问题**：需要用户提供txID(用户可以通过钱包查看当前转帐信息获得)，txID可以保证用户充值转帐的唯一性。务必注意：**平台保存好人工处理过的txID, 同一txID只处理1次**。如果不同的注册用户使用同一txID提交工单的，属于欺骗！
-7. 系统中存在多种资产，其中资产id（asset_id）1.3.1为GXS。监听用户充值时，请务必校验转帐交易中的asset\_id字段为1.3.1。
-8. 用户提现。调用transfer/transfer2处理用户提现时，转帐数量请传入字段串，加双引号。如下：
+5. Wallet json rpc API, account name should be lower case instead of upper case.
+6. **Customer support for user deposit problem**: Ask the user to provide txID, which could make sure the uniqueness of deposit. Attention：**exchange should save txID that used by support staff, each txID could only be used for credit once. Please be wary about scammers use different account but same txID for claiming deposit.
+7. There are serveral asset in the system, id(asset_id)1.3.1 is for GXS. When monitoring user deposit, one must make sure the asset\_id is 1.3.1.
+8. Customer withdraw
+  When using transfer/transfer2 for withdraw, use array with double quote for transfer amount, as follows：
 ```
 curl --data '{"jsonrpc": "2.0", "method": "transfer2", "params": ["from_account", "to_account", "100.01", "GXS", "",  true], "id": 1}' http://127.0.0.1:8091/rpc
 ```
 9. Precision of GXS is 5(smallest unit is0.00001 GXS). There is no decimals in GXChain, all the numbers are amplified by 100000 times, as a result, numbers from get_account_history / get_account_history_by_operations, e.g. transfer amount, should be devided by 100000 to get the real result.
-10. Only check 钱包状态为locked状态时只能查询，不能转帐，不能解密转帐备注。如果需要转帐或者查询交易历史，unlock wallet needed.
-11. **transfer/transfer2转帐时，第3个参数转帐数量如果包含小数，必须加双引号，否则转帐会失败。建议转帐数量统一加上双引号。**
+10. Unlock wallet before proceed to transfer or check historical transactions.
+11. ** When using transfer/transfer2 for transfer, if the third parameter is a floating-point number, double quote must be used, or the transfer will fail. We recommend use double quotes for any transfer amount**
 
 ##### Related Files：
 
 1. [witness_node startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh)
 2. [cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
-3. [Alternative cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp)，脚本提供3个主网接入点，如果本地witness_node暂时不可用，可以执行此脚本，连接主网接入点
+3. [Alternative cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp), this script provides 3 API for the main net, if local witness_node temporary unavailable, use this script for the main net.
 4. [GXB cold wallet offline signature tutorial](https://doc.gxb.io/core/gxbleng-qian-bao-li-xian-qian-ming.html)
 5. [wallet api documentation](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
