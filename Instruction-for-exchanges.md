@@ -28,8 +28,8 @@ Choose either link to install.
 
 | platform | download link |
 | :--- | :--- |
-|github| https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171031.tar.gz |
-|Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171031.tar.gz |
+|github| https://github.com/gxchain/gxb-core/releases/download/1.0.3/gxb_1.0.171114b.tar.gz |
+|Alibaba Cloud| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171114b.tar.gz |
 
 ### 2. Unzip package
 
