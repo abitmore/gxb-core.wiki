@@ -12,7 +12,7 @@ Connect witness_node through websocket and managing wallet files. Supporting tra
 
 ## II. System requirements
 
-* Ubuntu 14.04 LTS 64-bit
+* Ubuntu 14.04 LTS 64-bit, with 4.4.0-63-generic kernel or higher.
 * RAM: 8GB.
 * Free hard disk space: 50GB.
 * Dependency Package: not required
