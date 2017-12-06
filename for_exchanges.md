@@ -10,7 +10,7 @@ The interface instructions of GXShares are the same as Bitshares,  two component
 
   * 8GB+ memory, 50GB hard disk
 
-  * Install 64-bit Ubuntu 14.04 LTS (recommended)
+  * Install 64-bit Ubuntu 14.04 LTS，kernel version: 4.4.0-63-generic+
 
 * Current package of the GXB-Core software for ubuntu 14.04 LTS 64bit, download from [ here](https://github.com/gxchain/gxb-core/releases). Or build from the sources according to [Building from Sources](https://github.com/gxchain/gxb-core/wiki/BUILD_UBUNTU) .
 
@@ -28,7 +28,7 @@ The trusted full node is your entry point to the GXChain P2P network. It will ho
 
 ```bash
 nohup ./programs/witness_node/witness_node --data-dir=trusted_node \
---rpc-endpoint=127.0.0.1:28090 --p2p-endpoint=0.0.0.0:6789 --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" --partial-operations=true   \
+--rpc-endpoint=127.0.0.1:28090 --p2p-endpoint=0.0.0.0:6789 --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" --partial-operations=true --data-transaction-lifetime=1  \
 --log-file &
 ```
 
@@ -54,6 +54,9 @@ witness_node executable options：
 
 # Maximum number of operations per account will be kept in memory
 --max-ops-per-account arg
+
+# lifetime of data_transaction object in memory,  in hour
+--data-transaction-lifetime
 ```
 You can use ./programs/witness_node --help to view command parameters.
 
