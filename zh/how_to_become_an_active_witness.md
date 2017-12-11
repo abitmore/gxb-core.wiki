@@ -108,7 +108,7 @@ unlocked >>> list_my_accounts
 ...
 ]
 unlocked >>> list_account_balances <accountname>
-XXXXXXX GXC
+XXXXXXX GXS
 ```
 
 ### 3.将账户升级为终身会员（需要燃烧手续费100GXS, 由理事会动态调整）
@@ -151,8 +151,7 @@ unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
 
 ### 5.由股东为新的见证人投票
 
-见证人创建完成后，需要在社区拉票。由GXC股东通过轻钱包对新的见证人进行投票，票数高的成为见证人，并等到下一个维护间隔（10分钟，可调整），具备出块权限。
-
+见证人创建完成后，需要在社区拉票。由GXS股东通过轻钱包对新的见证人进行投票，选出自己信任的见证人，票数高的成为活跃见证人，并等到下一个维护间隔（10分钟，可调整），具备出块权限。另外，活跃见证人要求长期在线。
 
 ### 6.查看见证人，运行见证人节点
 
