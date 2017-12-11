@@ -23,22 +23,21 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| github | https://github.com/gxchain/gxb-core/releases/download/1.0.3/gxb_1.0.3c.tar.gz |
-| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.3c.tar.gz |
+| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171205.tar.gz |
 
 解压程序，将程序放置你的deploy目录，然后执行命令：
 
 ```
-tar zxvf gxb_1.0.3c.tar.gz
+tar zxvf gxb_1.0.171205.tar.gz
 cd gxb
 ```
 
 启动公信宝见证节点witness\_node
 
 ```
-./programs/witness_node/witness_node --data-dir=trusted_node \
---rpc-endpoint=127.0.0.1:28090 --p2p-endpoint=0.0.0.0:6789   \
---log-file
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint=127.0.0.1:28090 \
+--p2p-endpoint=0.0.0.0:6789 --log-file --max-ops-per-account=20000 --partial-operations=true \
+--data-transaction-lifetime=1 --replay-blockchain  &
 ```
 
 可使用--help 来查看命令参数
@@ -50,6 +49,11 @@ cd gxb
 --p2p-endpoint=0.0.0.0:6789 用于连接p2p网络，端口6789不可修改
 
 --log-file 输出日志文件，若无此参数，日志输出到控制台
+
+--max-ops-per-account 内存中为每个帐户保存交易历史的个数
+
+--data-transaction-lifetime 数据交易对象在内存中的生命周期，单位为小时
+
 
 &表示程序后台运行
 
@@ -107,23 +111,18 @@ unlocked >>> list_account_balances <accountname>
 XXXXXXX GXC
 ```
 
-### 3.将账户升级为终身会员（需要支付矿工费用为2000 GXC, 由理事会动态调整）
+### 3.将账户升级为终身会员（需要燃烧手续费100GXS, 由理事会动态调整）
 
 ```
-unlocked >>> upgrade_account <accountname> GXC true
-[a transaction in json format]
-
-#如果没有GXC， 可以使用GXS支付矿工费
 unlocked >>> upgrade_account <accountname> GXS true
 [a transaction in json format]
 ```
 
 [note] 矿工费用于网络记帐，系统会将收到的矿工费奖励给出块的见证人。
-### 4.建见证人，指定见证人的拥有者为你的帐户（需要支付矿工费用为1000 GXC, 由理事会动态调整）
+### 4.建见证人，指定见证人的拥有者为你的帐户（需要燃烧手续费50GXS（其中80%手续费，即40GXS会返还）, 由理事会动态调整）
 
 ```
-#如果你没有GXC，可以使用GXS支付矿工费，将参数GXC改为GXS即可
-unlocked >>> create_witness <accountname> "url-to-proposal" GXC true
+unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
 {
   "ref_block_num": 139,
   "ref_block_prefix": 3692461913,
@@ -131,8 +130,8 @@ unlocked >>> create_witness <accountname> "url-to-proposal" GXC true
   "operations": [[
   21,{
     "fee": {
-      "amount": 0,
-      "asset_id": "1.3.0"
+      "amount": 5000000,
+      "asset_id": "1.3.1"
     },
     "witness_account": "1.2.16",
     "url": "url-to-proposal",
@@ -152,7 +151,7 @@ unlocked >>> create_witness <accountname> "url-to-proposal" GXC true
 
 ### 5.由股东为新的见证人投票
 
-见证人创建完成后，需要在社区拉票。由GXC股东通过轻钱包对新的见证人进行投票，票数高的成为见证人，并等到下一个维护间隔（目前为1个小时），即可出块并获得奖励。
+见证人创建完成后，需要在社区拉票。由GXC股东通过轻钱包对新的见证人进行投票，票数高的成为见证人，并等到下一个维护间隔（10分钟，可调整），具备出块权限。
 
 
 ### 6.查看见证人，运行见证人节点
@@ -186,6 +185,8 @@ unlocked >>> dump_private_keys
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node \ 
 --rpc-endpoint=127.0.0.1:28090 --p2p-endpoint=0.0.0.0:6789 \
+--max-ops-per-account=20000 --partial-operations=true \
+--data-transaction-lifetime=1 \
 --log-file -w '"1.6.10"' \
 --private-key '["GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU", \
 "5Jainounrsmja4JYsgEYDQxpNYmMj98FRVSPhz2R7Pg8yaZh9Ks"]'
