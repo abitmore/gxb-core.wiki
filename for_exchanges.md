@@ -2,7 +2,7 @@
 
 The purpose of this document is to describe how to interface your exchange with GXShares step-by-step.
 
-The interface instructions of GXShares are the same as Bitshares,  two components are required to run: witness_node and cli_wallet.
+The interface instructions of GXShares are the same as Bitshares,  two components are required to run: witness\_node and cli\_wallet.
 
 ## INSTALLATION
 
@@ -26,13 +26,14 @@ sudo apt-get install ntp
 
 The trusted full node is your entry point to the GXChain P2P network. It will hold the blockchain, connect to other peers, and will receive new blocks in real-time.
 
-```bash
-nohup ./programs/witness_node/witness_node --data-dir=trusted_node \
---rpc-endpoint=127.0.0.1:28090 --p2p-endpoint=0.0.0.0:6789 --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" --partial-operations=true --data-transaction-lifetime=1  \
---log-file &
+```js
+nohup ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint=127.0.0.1:28090 \
+--p2p-endpoint=0.0.0.0:6789 --log-file --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" \
+--partial-operations=true --data-transaction-lifetime=1  >>witness.out 2>&1 &
 ```
 
-witness_node executable options：
+witness\_node executable options：
+
 ```
 # pecifies directory containing databases, configuration file, etc.
 --data-dir arg
@@ -58,13 +59,14 @@ witness_node executable options：
 # lifetime of data_transaction object in memory,  in hour
 --data-transaction-lifetime
 ```
-You can use ./programs/witness_node --help to view command parameters.
 
-The last 24 hours of console logs are kept in the trusted_node/logs/witness.log.
+You can use ./programs/witness\_node --help to view command parameters.
+
+The last 24 hours of console logs are kept in the trusted\_node/logs/witness.log.
 
 ### Wallet
 
-The wallet (`cli_wallet`) requires a running full node to connect to because it does not offer P2P or blockchain capabilities directly. The wallet will be used to transfer assets to the customers. It connects to the trusted full node and has spending privileges for the hot wallet.
+The wallet \(`cli_wallet`\) requires a running full node to connect to because it does not offer P2P or blockchain capabilities directly. The wallet will be used to transfer assets to the customers. It connects to the trusted full node and has spending privileges for the hot wallet.
 
 Run the wallet in command line:
 
@@ -72,7 +74,9 @@ Run the wallet in command line:
 ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
   --enable-rpc-log -r 127.0.0.1:8091 --data-dir=trusted_node
 ```
-cli_wallet executable options:
+
+cli\_wallet executable options:
+
 ```
 # specifies directory containing log files
 --data-dir arg
@@ -87,7 +91,7 @@ cli_wallet executable options:
 -d
 ```
 
-Run the wallet in daemon mode(without  prompt):
+Run the wallet in daemon mode\(without  prompt\):
 
 ```js
 nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
@@ -140,7 +144,7 @@ Use the info command to view the current synchronization:
 unlocked >>> info
 ```
 
-Get block by block_num:
+Get block by block\_num:
 
 ```js
 unlocked >>> get_block 881577
@@ -154,7 +158,7 @@ unlocked >>> help
 
 ## Using Wallet API
 
-In order to use the wallet api, you need to run the cli_wallet.
+In order to use the wallet api, you need to run the cli\_wallet.
 
 RPC calls are state-less and accessible via regular JSON formated RPC-HTTP-calls. The correct structure of the JSON call is：
 
@@ -220,7 +224,7 @@ In order to distinguish customers, we make use of so called memos similar to Bit
 
 Similar to other crypto currencies, it is recommended to wait for several confirmations of a transcation. Also you can check the GXChain network status by command  `info` and `get_dynamic_global_properties`.
 
-In order to watch user deposits , you can use `get_account_history_by_operations ` command / API to query the relative operations on the  account of exchange. The parameters of `get_account_history_by_operations `are :
+In order to watch user deposits , you can use `get_account_history_by_operations` command / API to query the relative operations on the  account of exchange. The parameters of `get_account_history_by_operations`are :
 
 ```js
 Parameters:
@@ -239,20 +243,20 @@ Returns
 
 Using account "gxb-light" for example.
 
-1)  use `unlock` to unlock your wallet
+1\)  use `unlock` to unlock your wallet
 
 ```js
 # unlock, your_password is your wallet password
 curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["your_password"], "id": 1}' http://127.0.0.1:8091/rpc
 ```
 
-2)  get account id by account_name
+2\)  get account id by account\_name
 
 ```js
 curl --data '{"jsonrpc": "2.0", "method": "get_account_id", "params": ["gxb-light"], "id": 2}' http://127.0.0.1:8091/rpc
 ```
 
-3) use `get_account_history_by_operations `to get account history
+3\) use `get_account_history_by_operations`to get account history
 
 ```js
 # get_account_history_by_operations, [1, 5]
@@ -336,12 +340,11 @@ response :
 }
 ```
 
-
 attachment:
 
-1. [witness_node start script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh/)
-2. [cli_wallet start script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
-3. [cli_wallet api document](https://github.com/gxchain/gxb-core/wiki/wallet_api)
+1. [witness\_node start script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh/)
+2. [cli\_wallet start script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
+3. [cli\_wallet api document](https://github.com/gxchain/gxb-core/wiki/wallet_api)
 
 
 
