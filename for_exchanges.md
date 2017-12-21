@@ -224,12 +224,12 @@ In order to distinguish customers, we make use of so called memos similar to Bit
 
 Similar to other crypto currencies, it is recommended to wait for several confirmations of a transcation. Also you can check the GXChain network status by command  `info` and `get_dynamic_global_properties`.
 
-In order to watch user deposits , you can use `get_account_history_by_operations` command / API to query the relative operations on the  account of exchange. The parameters of `get_account_history_by_operations`are :
+In order to watch user deposits , you can use `get_irreversible_account_history` command / API to query the relative operations on the  account of exchange. The parameters of `get_irreversible_account_history` are:
 
 ```js
 Parameters:
     name: the name or id of the account (type: string)
-    [operations]: operation ids, for example, [0] stands for transfer operation
+    [operation_types]: operation types, for example, [0] stands for transfer operation
     start: the sequence number where to start looping back throw the
     history (type: uint32_t),  1 stands for the earliest operation
     limit: the number of entries to return (type: int, must <= 100, starting from start)
@@ -250,19 +250,11 @@ Using account "gxb-light" for example.
 curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["your_password"], "id": 1}' http://127.0.0.1:8091/rpc
 ```
 
-2\)  get account id by account\_name
+2\)  get account history
 
 ```js
-curl --data '{"jsonrpc": "2.0", "method": "get_account_id", "params": ["gxb-light"], "id": 2}' http://127.0.0.1:8091/rpc
-```
-
-3\) use `get_account_history_by_operations`to get account history
-
-```js
-# get_account_history_by_operations, [1, 5]
-$ curl --data '{"jsonrpc": "2.0", "method": "get_account_history_by_operations", "params": ["1.2.17", [], 1, 5], "id": 2}' http://127.0.0.1:8091/rpc
-# get_account_history_by_operations, [5, 10]
-$ curl --data '{"jsonrpc": "2.0", "method": "get_account_history_by_operations", "params": ["1.2.17", [], 6, 5], "id": 2}' http://127.0.0.1:8091/rpc
+$ curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "params": ["gxb-light", [0], 1, 5], "id": 2}' http://127.0.0.1:8091/rpc
+$ curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "params": ["gxb-light", [0], 16, 5], "id": 2}' http://127.0.0.1:8091/rpc
 ```
 
 response :
@@ -272,7 +264,8 @@ response :
   "id": 2,
   "jsonrpc": "2.0",
   "result": {
-    "total_without_operations": 5, // total operations without filter operations
+    "next_start_sequence": 16, // start for next call
+    "result_count": 5, // total operations returned
     "details": [{
       "memo": "第1笔钱",  // memo
       "description": "Transfer 500000 GXC from nathan to init0 -- Memo: 第1笔钱   (Fee: 1.89843 GXC)",
