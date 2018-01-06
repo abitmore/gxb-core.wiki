@@ -14,7 +14,7 @@ use following command
 
 if you see these, that download successfully
 
-`latest: Pulling from gxbdevelop/cli-wallet `
+`latest: Pulling from gxbdevelop/cli-wallet`
 
 `Digest: sha256:2af8be6cb7385eabcc6a55db2423524500b4e70ed8872237cc6d541f67272400`
 
@@ -30,27 +30,27 @@ if you see these, that download successfully
 
 `{`
 
-` "chain_id": "",`
+`"chain_id": "",`
 
-` "my_accounts": [],`
+`"my_accounts": [],`
 
-` "cipher_keys": "",`
+`"cipher_keys": "",`
 
-` "extra_keys": [],`
+`"extra_keys": [],`
 
-` "pending_account_registrations": [],`
+`"pending_account_registrations": [],`
 
-` "pending_witness_registrations": [],`
+`"pending_witness_registrations": [],`
 
-` "labeled_keys": [],`
+`"labeled_keys": [],`
 
-` "blind_receipts": [],`
+`"blind_receipts": [],`
 
-` "ws_server": "",`
+`"ws_server": "",`
 
-` "ws_user": "",`
+`"ws_user": "",`
 
-` "ws_password": ""`
+`"ws_password": ""`
 
 `}`
 
@@ -58,9 +58,13 @@ if you see these, that download successfully
 
 `docker run -e ws_server='wss://node15.gxb.io' -e rpc_endpoint='0.0.0.0:8091' -e data_dir='trust_node' -e wallet_file='wallet.json' -p 8091:8091 --name="gxb-cli-wallet" cli-wallet`
 
-`ws_server:server rpc endpoint, `
+##### introduction to the parameters of environmental variables：
 
+`ws_server:witness node rpc endpoint`
 
+`rpc_endpoint:cli-wallet rpc endpoint, in docker, we can just use port 8091`
 
+`data_dir:Directory containing databases, for cli_wallet write logs`
 
+`wallet_file:wallet json file`
 
