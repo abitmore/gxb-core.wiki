@@ -23,12 +23,12 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.171205.tar.gz |
+| 阿里云 | https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171222.tar.gz |
 
 解压程序，将程序放置你的deploy目录，然后执行命令：
 
 ```
-tar zxvf gxb_1.0.171205.tar.gz
+tar zxvf gxb_1.0.171222.tar.gz
 cd gxb
 ```
 
