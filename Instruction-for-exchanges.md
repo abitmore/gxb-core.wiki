@@ -47,7 +47,7 @@ Go to gxb catalog, start witness_node
 # These parameter could be used for saving RAM： --track-account and --partial-operations=true
 nohup ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint=127.0.0.1:28090 \
 --p2p-endpoint=0.0.0.0:6789 --log-file --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" \
---partial-operations=true >>witness.out 2>&1 &
+--partial-operations=true --data-transaction-lifetime=1  >>witness.out 2>&1 &
 ```
 
 --help (used to search command)
