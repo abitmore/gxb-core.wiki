@@ -36,7 +36,7 @@ Choose either link to install.
 Put the files in your deploy catalog, then execute：
 
 ```bash
-tar zxvf gxb_1.0.171031.tar.gz
+tar zxvf gxb_1.0.180404.tar.gz
 ```
 
 ### 3. Start witness_node and synchronise data
