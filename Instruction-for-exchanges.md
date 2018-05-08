@@ -308,7 +308,7 @@ curl --data '{"jsonrpc": "2.0", "method": "get_account_history_by_operations", "
         "op": [0, {
           "fee": {
             "amount": 100000,
-            "asset_id": "1.3.0"
+            "asset_id": "1.3.1"
           },
           "from": "1.2.2999",
           "to": "1.2.3054",
