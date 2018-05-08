@@ -418,5 +418,5 @@ curl --data '{"jsonrpc": "2.0", "method": "transfer2", "params": ["from_account"
 1. [witness_node startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh)
 2. [cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
 3. [Alternative cli_wallet startup script](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp), this script provides 3 API for the main net, if local witness_node temporary unavailable, use this script for the main net.
-4. [GXB cold wallet offline signature tutorial](https://doc.gxb.io/core/gxbleng-qian-bao-li-xian-qian-ming.html)
-5. [wallet api documentation](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
+4. [GXB cold wallet offline signature tutorial](https://doc.gxb.io/gxchain/gxb-core/gxb%20cold%20wallet.html)
+5. [wallet api documentation](https://doc.gxb.io/gxchain/api/cli-wallet-api.html)
