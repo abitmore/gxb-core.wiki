@@ -63,7 +63,7 @@ cd gxb
 --resync-blockchain 删除所有已下载数据，重新同步区块链
 
 
-完全同步区块，大约需要30分钟。通过后台日志文件witness\_node\_data\_dir/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io/)查看最新区块。区块同步完成后，可以运行命令行钱包。
+完全同步区块需要半天时间。可以通过后台日志文件witness\_node\_data\_dir/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io/)查看最新区块。区块同步完成后，可以运行命令行钱包。
 
 #### 运行命令行钱包cli\_wallet
 
