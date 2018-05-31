@@ -13,7 +13,7 @@
 
 ### 1.部署并启动见证人节点
 
-部署使用 Ubuntu 14.04 LTS 64位系统，内存16GB+, 硬盘50GB。要保证系统正常运行，需要保证服务器系统时间正确， 安装 NTP 服务:
+部署使用 Ubuntu 14.04 LTS 64位系统，内存16GB+, 硬盘1000GB+。要保证系统正常运行，需要保证服务器系统时间正确， 安装 NTP 服务:
 
 ```
 sudo apt-get install ntp
@@ -23,12 +23,12 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| 阿里云 | https://github.com/gxchain/gxb-core/releases/download/1.0.171031/gxb_1.0.171222.tar.gz |
+| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180404.tar.gz |
 
 解压程序，将程序放置你的deploy目录，然后执行命令：
 
 ```
-tar zxvf gxb_1.0.171222.tar.gz
+tar zxvf gxb_1.0.180404.tar.gz
 cd gxb
 ```
 
@@ -36,8 +36,8 @@ cd gxb
 
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint=127.0.0.1:28090 \
---p2p-endpoint=0.0.0.0:6789 --log-file --max-ops-per-account=20000 --partial-operations=true \
---data-transaction-lifetime=1 --replay-blockchain  &
+--p2p-endpoint=0.0.0.0:6789 --log-file --max-ops-per-account=2000 --partial-operations=true \
+--data-transaction-lifetime=1 &
 ```
 
 可使用--help 来查看命令参数
@@ -111,7 +111,7 @@ unlocked >>> list_account_balances <accountname>
 XXXXXXX GXS
 ```
 
-### 3.将账户升级为终身会员（需要燃烧手续费100GXS, 由理事会动态调整）
+### 3.将账户升级为终身会员（需要燃烧矿工费6 GXS, 该参数可由理事会投票调整）
 
 ```
 unlocked >>> upgrade_account <accountname> GXS true
@@ -119,7 +119,7 @@ unlocked >>> upgrade_account <accountname> GXS true
 ```
 
 [note] 矿工费用于网络记帐，系统会将收到的矿工费奖励给出块的见证人。
-### 4.建见证人，指定见证人的拥有者为你的帐户（需要燃烧手续费50GXS（其中80%手续费，即40GXS会返还）, 由理事会动态调整）
+### 4.建见证人，指定见证人的拥有者为你的帐户（需要燃烧矿工费1 GXS, 该参数可由理事会投票调整）
 
 ```
 unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
@@ -130,7 +130,7 @@ unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
   "operations": [[
   21,{
     "fee": {
-      "amount": 5000000,
+      "amount": 100000,
       "asset_id": "1.3.1"
     },
     "witness_account": "1.2.16",
