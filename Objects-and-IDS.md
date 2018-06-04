@@ -24,6 +24,7 @@ On the GXB-Core blockchains there are no addresses, but objects identified by a 
 | 1.13.x | vesting balance object |
 | 1.14.x | worker object |
 | 1.15.x | balance object |
+| 1.25.x | lock_balance object |
 | 2.0.x | global\_property\_object |
 | 2.1.x | dynamic\_global\_property\_object |
 | 2.3.x | asset\_dynamic\_object |
