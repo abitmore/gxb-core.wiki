@@ -28,15 +28,15 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| github | [https://github.com/gxchain/gxb-core/releases/download/1.0.180604/gxb\_1.0.180607.tar.gz](https://github.com/gxchain/gxb-core/releases/download/1.0.180604/gxb_1.0.180607.tar.gz) |
-| 阿里云 | [http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb\_1.0.180607.tar.gz](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180607.tar.gz) |
+| github | [https://github.com/gxchain/gxb-core/releases/download/1.0.180619/gxb\_1.0.180619.tar.gz](https://github.com/gxchain/gxb-core/releases/download/1.0.180619/gxb_1.0.180619.tar.gz) |
+| 阿里云 | [http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb\_1.0.180619.tar.gz](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180619.tar.gz) |
 
 ### 2. 解压程序
 
 将程序放置你的deploy目录，然后执行命令：
 
 ```bash
-tar zxvf gxb_1.0.180607.tar.gz
+tar zxvf gxb_1.0.180619.tar.gz
 ```
 
 ### 3. 启动见证节点witness\_node， 同步数据
