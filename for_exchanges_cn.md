@@ -2,7 +2,7 @@
 
 ## 一、 介绍
 
-公信宝\(GXB\)钱包类资产(GXChain上发行的所有资产)的对接方式和比特股\(BTS\)一样，需要运行以下两个程序：见证节点 witness\_node 和命令行钱包 cli\_wallet。
+公信宝\(GXB\)钱包类资产\(GXChain上发行的所有资产\)的对接方式和比特股\(BTS\)一样，需要运行以下两个程序：见证节点 witness\_node 和命令行钱包 cli\_wallet。
 
 witness\_node 通过 P2P 方式连接到公信链网络，从网络接收最新区块，向网络广播本地签署的交易包。
 
@@ -19,16 +19,17 @@ cli\_wallet 通过 websocket 方式连接到 witness\_node， 管理钱包文件
 ```bash
 sudo apt-get install ntp
 ```
+
 ## 三、 部署和启动程序
+
 ### 1. 安装包下载
 
 选择其中一个下载即可。
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-|github| https://github.com/gxchain/gxb-core/releases/download/1.0.180604/gxb_1.0.180607.tar.gz |
-|阿里云| http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180607.tar.gz |
-
+| github | [https://github.com/gxchain/gxb-core/releases/download/1.0.180604/gxb\_1.0.180607.tar.gz](https://github.com/gxchain/gxb-core/releases/download/1.0.180604/gxb_1.0.180607.tar.gz) |
+| 阿里云 | [http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb\_1.0.180607.tar.gz](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180607.tar.gz) |
 
 ### 2. 解压程序
 
@@ -49,7 +50,8 @@ nohup ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoin
 --partial-operations=true --data-transaction-lifetime=1  >>witness.out 2>&1 &
 ```
 
-witness_node启动参数介绍如下：
+witness\_node启动参数介绍如下：
+
 ```
 # 指定数据及配置文件存储的目录
 --data-dir=trusted_node
@@ -84,27 +86,29 @@ witness_node启动参数介绍如下：
 --resync-blockchain
 ```
 
-目前全节点程序占用内存20GB+，运行时务必带上--track-account account_id(此处为1.2.x格式的帐户id)和--partial-operations=true参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。
+目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)和--partial-operations=true参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。
+
 ```
 # 请将1.2.2999 替换成交易所的账户数字 ID ,"1.2."表示类型是账户
 --track-account="\"1.2.2999\""
 --partial-operations=true
 ```
 
-完全同步区块，大约需要30分钟以上。通过后台日志文件trusted\_node/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io)查看最新区块。
+完全同步区块需要6小时左右。通过后台日志文件trusted\_node/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io)查看最新区块。
 
-区块同步完成后，可以运行命令行钱包cli_wallet。
-   
-### 4. 运行命令行钱包cli_wallet
+区块同步完成后，可以运行命令行钱包cli\_wallet。
 
-命令行钱包cli_wallet连接witness_node:
+### 4. 运行命令行钱包cli\_wallet
+
+命令行钱包cli\_wallet连接witness\_node:
 
 ```bash
 ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 --enable-rpc-log -r 127.0.0.1:8091 --data-dir=trusted_node
 ```
 
-cli_wallet启动参数：
+cli\_wallet启动参数：
+
 ```
 # 连接见证人节点的websocket rpc地址
 -s
@@ -122,7 +126,7 @@ cli_wallet启动参数：
 & 表示程序后台运行
 ```
 
-首先需要为钱包设置一个钱包密码(这个密码是本地的，用来解锁钱包)：
+首先需要为钱包设置一个钱包密码\(这个密码是本地的，用来解锁钱包\)：
 
 ```
 new >>> set_password my_password
@@ -133,7 +137,9 @@ locked >>> unlock my_password
 # 解锁成功会显示：
 unlocked >>>
 ```
+
 使用 info 命令可以查看当前区块同步情况
+
 ```
 unlocked >>> info
 info
@@ -149,11 +155,12 @@ info
  # head_block_age表示最新的区块时间，系统每3秒出一块
  # participation表示见证人参与率，见证人参与率必须大于70，网络才是正常的
 ```
-更多cli_wallet接口，可以查看[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)。
 
-### 5. 设置命令行钱包cli_wallet, 导入帐户活跃权限私钥
+更多cli\_wallet接口，可以查看[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)。
 
-如果你还没有帐户，需要先下载公信宝轻钱包，或者访问在线钱包，注册帐号(记得备份，保存好私钥)。
+### 5. 设置命令行钱包cli\_wallet, 导入帐户活跃权限私钥
+
+如果你还没有帐户，需要先下载公信宝轻钱包，或者访问在线钱包，注册帐号\(记得备份，保存好私钥\)。
 
 | 公信宝轻钱包下载地址 | [https://www.gxb.io/\#downLoad](https://www.gxb.io/#downLoad) |
 | :--- | :--- |
@@ -170,7 +177,7 @@ unlocked >>> import_key account_name wif_key true
 ```
 
 ```
-// 查看已导入私钥的帐户
+// 列出钱包已导入的帐户
 unlocked >>> list_my_accounts
 ```
 
@@ -181,7 +188,7 @@ unlocked >>> get_account account_name
 
 ```
 // 查看帐户余额
-// list_account_balances 可以查看区块链上所有帐户的余额
+// list_account_balances 命令会列出GXChain上所有资产的余额
 unlocked >>> list_account_balances account_name
 ```
 
@@ -189,6 +196,7 @@ unlocked >>> list_account_balances account_name
 // 转帐(需要帐户有余额)
 // 其中GXS代表GXS资产
 // transfer3 <from帐户> <to帐户> <转帐数量>  <转帐资产> <转账备注>  <手续费资产>  true
+// transfer3的倒第2个参数，表示使用什么资产支付记帐手续费
 unlocked >>> transfer3 from_account to_account 100 GXS "" GXS true
 ```
 
@@ -202,30 +210,37 @@ unlocked >>> get_object 2.1.0
 unlocked >>> get_block 881577
 ```
 
+```
+// 根据资产名字，查询资产信息
+locked >>> get_asset GXS
+```
+
 转帐命令行接口transfer3， 其中transfer3执行成功后，返回当前transaction的id
 
+### 6. 后台运行cli\_wallet
 
-### 6. 后台运行cli_wallet
+在导入钱包私钥完成后，ctrl + c退出，此时会生成本地的钱包文件wallet.json，文件中保存了导入帐户信息、加密的私钥和server地址等信息，cli\_wallet重新启动时会加载wallet.json文件。
 
-在导入钱包私钥完成后，ctrl + c退出，此时会生成本地的钱包文件wallet.json，文件中保存了导入帐户信息、加密的私钥和server地址等信息，cli_wallet重新启动时会加载wallet.json文件。
-
-重新启动cli_wallet，启动时带上参数 -d &， 以daemon模式运行，如下：
+重新启动cli\_wallet，启动时带上参数 -d &， 以daemon模式运行，如下：
 
 ```
 nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 --enable-rpc-log -r 127.0.0.1:8091 -d >>wallet.out 2>1 &
 ```
+
 上述命令启动后，需要再多敲一次回车，然后在shell中输入exit来退出终端。相关的控制台输出被重定向到wallet.out文件。
 
-
 ## 四、 查询账户的交易历史， 监听用户充值
+
 #### 1. 用户向交易所充值
-1. 使用公信宝钱包转帐，每一笔交易都可以带一个备注(又称memo)，备注是加密的，只有转帐双方才能解密查看。
-2. 交易所可以为每个注册用户分配一个唯一的备注(比如可以使用帐户名、手机号、user id等)，备注长度和内容无限制。
+
+1. 使用公信宝钱包转帐，每一笔交易都可以带一个备注\(又称memo\)，备注是加密的，只有转帐双方才能解密查看。
+2. 交易所可以为每个注册用户分配一个唯一的备注\(比如可以使用帐户名、手机号、user id等\)，备注长度和内容无限制。
 3. 用户向交易所的公信包钱包帐户转帐，带上自己的备注。
-4. 交易所通过扫描自己帐户的交易历史，根据转帐的备注，处理用户充值。
-5. 已经处理过的交易历史，记录下对应的txID，避免重复入帐。
-6. 对于备注为空以及未成功入帐的交易历史，记录下txID，便是后续人工处理工单。
+4. GXChain上发行的资产，资产名字和资产ID是唯一的。比如GXC的资产ID是1.3.0， GXS的资产ID是1.3.1
+5. 交易所通过扫描自己帐户的交易历史，根据转帐的备注，处理用户充值。
+6. 已经处理过的交易历史，记录下对应的txID，避免重复入帐
+7. 对于备注为空以及未成功入帐的交易历史，记录下txID，便是后续人工处理工单。
 
 #### 2. 通过账户查询账户的交易历史，以及获取交易的txID
 
@@ -233,8 +248,8 @@ cli\_wallet不仅提供了命令行接口，还提供了json rpc接口。 钱包
 
 其中method 传入命令名，params 数组传入参数清单\(无参数时，params传空数组\)， id为请求的标识，返回结果中的id和请求id一致。如果执行成功，结果会有 result ，否则会有 error
 
-cli_wallet提供了4个查询交易历史的接口：get_account_history、 get_relative_account_history、get_account_history_by_operations和get_irreversible_account_history。推荐使用get_irreversible_account_history接口，它只返回不可逆交易历史，并且包含每一笔交易的txID。4个接口在[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)里都有说明。以get_irreversible_account_history为例，步骤如下：
-1. 解锁钱包。
+cli\_wallet提供了4个查询交易历史的接口：get\_account\_history、 get\_relative\_account\_history、get\_account\_history\_by\_operations和get\_irreversible\_account\_history。推荐使用get\_irreversible\_account\_history接口，它只返回不可逆交易历史，并且包含每一笔交易的txID。4个接口在[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)里都有说明。以get\_irreversible\_account\_history为例，步骤如下：  
+1. 解锁钱包。  
 2. 根据帐户id查询交易历史。
 
 **详细过程如下，以帐户gxb-light为例**：
@@ -242,20 +257,24 @@ cli_wallet提供了4个查询交易历史的接口：get_account_history、 get_
 #### 1. 解锁钱包:
 
 ###### request：
+
 ```js
 // unlock解锁钱包，其中my_password为解锁密码
 curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "id": 1}' http://127.0.0.1:8091/rpc
 ```
+
 解锁成功，返回：
+
 ```js
 {"id":1,"jsonrpc":"2.0","result":null}
 ```
 
-#### 2. 调用钱包的get_irreversible_account_historys接口， 查询帐户的不可逆交易历史，接口返回信息包含txID:
+#### 2. 调用钱包的get\_irreversible\_account\_historys接口， 查询帐户的不可逆交易历史，接口返回信息包含txID:
 
 若没有调用unlock解锁钱包，则查询出的转帐交易memo是无法解密的。此处，只有交易双方才能解密memo。
 
 ###### request:
+
 ```js
 // 调用参数：get_irreversible_account_history <account_name> <[operation types]> <start> <limit>
 // <account_name> 为帐户名或者帐户id，帐户名需要为小写
@@ -265,6 +284,7 @@ curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "
 // get_irreversible_account_history接口返回结果中，包含详细交易历史，和下一次翻页查询时的起始序号(start参数)
 curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "params": ["gxb-light",[0], 1, 10], "id": 1}' http://127.0.0.1:8091/rpc
 ```
+
 ###### response:
 
 ```js
@@ -334,13 +354,14 @@ curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "p
   }
 }
 ```
+
 **注意：对交易所来说，转帐操作的资产id必须要是1.3.1\(GXS\)。**
 
 #### 不可回退区块
 
 调用cli\_wallet的get\_dynamic\_global\_properties接口，查看当前最大的不可回退区块号\(也即最大的不可回退区块高度\)。小于此区块高度的区块，其包含的交易都是已经被确认不可回退的。
 
-cli_wallet提供的get_irreversible_account_history接口，返回的结果是不可回退的，即最终被确认过的交易。
+cli\_wallet提供的get\_irreversible\_account\_history接口，返回的结果是不可回退的，即最终被确认过的交易。
 
 ```js
 curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "params": [], "id": 1}' http://127.0.0.1:8091/rpc
@@ -371,6 +392,7 @@ curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "para
 ```
 
 ## 五、常见问题
+
 1. **区块同步时报错**
 
    观察后台日志文件trusted\_node/logs/witness.log,  如果日志持续报错，如"unlinkable block", "block does not link to known chain"，这是区块同步出错了。
@@ -392,37 +414,43 @@ curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "para
 4. 如果异常退出，则重新启动时，很可能需要重建索引，启动比较慢。如果 witness\_node 出现异常，一般先尝试带--replay-blockchain 参数重启，即手工触发重建索引。
 
 5. witness\_node重启后，需要重启cli\_wallet。如果cli\_wallet是后台运行的，cli\_wallet不会因witness\_node退出而自动退出，也需要重启。
-6. **cli_wallet进程偶尔退出问题**
 
-   如果遇到cli_wallet后台运行一段时间后退出的情况，可能的原因是终端掉线，建议后台运行成功后，关闭当前终端。或者在启动命令行之前加上nohup:
+6. **cli\_wallet进程偶尔退出问题**
+
+   如果遇到cli\_wallet后台运行一段时间后退出的情况，可能的原因是终端掉线，建议后台运行成功后，关闭当前终端。或者在启动命令行之前加上nohup:
 
 ```
 nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log -r 127.0.0.1:8091 -d >>wallet.out 2>1 &
 ```
-7. cli_wallet连接witness_node时，返回"Timer Expired"连接失败。 原因是开启了ufw，可以关闭ufw并reboot， 或者自行配置ufw。
 
-8. 建议使用脚本启动程序(脚本中的帐户id需要做修改)： [witness_node启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh) 和 [cli_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
+1. cli\_wallet连接witness\_node时，返回"Timer Expired"连接失败。 原因是开启了ufw，可以关闭ufw并reboot， 或者自行配置ufw。
+
+2. 建议使用脚本启动程序\(脚本中的帐户id需要做修改\)： [witness\_node启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh) 和 [cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
 
 ## 六、注意事项
-1. 用户充值。每笔转账可以带一个备注(memo)，交易所通过这个备注来区分是哪个用户的充值。具体备注与交易所用户关联关系，请交易所自行设定。备注是加密的，只有转帐双方才可以解密。
-2. 转帐手续费问题。转帐的手续费由2部分组成：基本手续费 + memo费用，其中基本手续费为0.01GXS, memo费用按总字节长度收费，0.02GXS/`KB`。一次转帐手续费计算：`0.01 + 0.02*(KBs of memo) GXS ， 取KB时截断取整`。 带备注的转帐，手续费一般在[0.01, 0.02] GXS之间(假设备注长度不会超过32字节)。
+
+1. 用户充值。每笔转账可以带一个备注\(memo\)，交易所通过这个备注来区分是哪个用户的充值。具体备注与交易所用户关联关系，请交易所自行设定。备注是加密的，只有转帐双方才可以解密。
+2. 转帐手续费问题。转帐的手续费由2部分组成：基本手续费 + memo费用，其中基本手续费为0.01GXS, memo费用按总字节长度收费，0.02GXS/`KB`。一次转帐手续费计算：`0.01 + 0.02*(KBs of memo) GXS ， 取KB时截断取整`。 带备注的转帐，手续费一般在\[0.01, 0.02\] GXS之间\(假设备注长度不会超过32字节\)。
 3. 交易所查询交易历史，处理用户充值时，需要处理用户充值时填入memo的特殊情况。比如交易所提供给用户的memo是1234567，而用户充值填写的memo是"我的memo是1234567!"，类似情况需要考虑。
 4. 不建议交易所提供类似GXS123456的memo，把memo作为帐户进行充值。**memo长度和内容无限制，建议memo长度超过10位，并且以数字开头**。
 5. 钱包的json rpc接口，帐户名需要传入小写，不能有大写字母。用户提现到公信宝钱包时，需要将绑定的帐户名转为小写。
-6. **人工处理用户充值问题**：未正确入帐的交易信息，交易所需要妥善保存下来，以备客服人工入帐。用户提交工单时，需要用户提供txID(用户可以通过钱包查看当前转帐信息获得)，txID可以保证用户充值转帐的唯一性。务必注意：**平台保存好人工处理过的txID, 同一txID只处理1次**。如果不同的注册用户使用同一txID提交工单的，属于欺骗！
-7. 系统中存在多种资产，其中资产id（asset_id）1.3.1为GXS。监听用户充值时，请务必校验转帐交易中的asset\_id字段为1.3.1。
+6. **人工处理用户充值问题**：未正确入帐的交易信息，交易所需要妥善保存下来，以备客服人工入帐。用户提交工单时，需要用户提供txID\(用户可以通过钱包查看当前转帐信息获得\)，txID可以保证用户充值转帐的唯一性。务必注意：**平台保存好人工处理过的txID, 同一txID只处理1次**。如果不同的注册用户使用同一txID提交工单的，属于欺骗！
+7. 系统中存在多种资产，其中资产id（asset\_id）1.3.1为GXS。监听用户充值时，请务必校验转帐交易中的asset\_id字段为1.3.1。
 8. 用户提现。调用transfer3处理用户提现时，转帐数量请传入字段串，加双引号。如下：
-```
-curl --data '{"jsonrpc": "2.0", "method": "transfer3", "params": ["from_account", "to_account", "100.01", "GXS", "", "GXS",  true], "id": 1}' http://127.0.0.1:8091/rpc
-```
-9. GXS精度，为小数点后5位，即最小单位为0.00001 GXS。公信链中没有小数，数字在系统中被放大了10万倍，所以get_irreversible_account_history接口返回的数字，比如转帐的数量，需要除以10万，才是真正的数量。
+   ```
+   curl --data '{"jsonrpc": "2.0", "method": "transfer3", "params": ["from_account", "to_account", "100.01", "GXS", "", "GXS",  true], "id": 1}' http://127.0.0.1:8091/rpc
+   ```
+9. GXS精度，为小数点后5位，即最小单位为0.00001 GXS。公信链中没有小数，数字在系统中被放大了10万倍，所以get\_irreversible\_account\_history接口返回的数字，比如转帐的数量，需要除以10万，才是真正的数量。
 10. 钱包状态为locked状态时只能查询，不能转帐，不能解密转帐备注。如果需要转帐或者查询交易历史，需要先unlock。
 11. **transfer3转帐时，第3个参数转帐数量如果包含小数，必须加双引号，否则转帐会失败。建议转帐数量统一加上双引号。**
 
 ##### 相关文档：
 
-1. [witness_node启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh)
-2. [cli_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
-3. [备用cli_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp)，脚本提供3个主网接入点，如果本地witness_node暂时不可用，可以执行此脚本，连接主网接入点
+1. [witness\_node启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh)
+2. [cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
+3. [备用cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp)，脚本提供3个主网接入点，如果本地witness\_node暂时不可用，可以执行此脚本，连接主网接入点
 4. [公信宝冷钱包离线签名教程](https://doc.gxb.io/core/gxbleng-qian-bao-li-xian-qian-ming.html)
 5. [wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
+
+
+
