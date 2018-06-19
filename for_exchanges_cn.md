@@ -237,7 +237,7 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 1. 使用公信宝钱包转帐，每一笔交易都可以带一个备注\(又称memo\)，备注是加密的，只有转帐双方才能解密查看。
 2. 交易所可以为每个注册用户分配一个唯一的备注\(比如可以使用帐户名、手机号、user id等\)，备注长度和内容无限制。
 3. 用户向交易所的公信包钱包帐户转帐，带上自己的备注。
-4. GXChain上发行的资产，资产名字和资产ID是唯一的。比如GXC的资产ID是1.3.0， GXS的资产ID是1.3.1
+4. GXChain上发行的资产，资产名字和资产ID是唯一的。比如GXC的资产ID是1.3.0， GXS的资产ID是1.3.1。可以使用cliwallet命令`getasset`查询资产ID。
 5. 交易所通过扫描自己帐户的交易历史，根据转帐的备注，处理用户充值。
 6. 已经处理过的交易历史，记录下对应的txID，避免重复入帐
 7. 对于备注为空以及未成功入帐的交易历史，记录下txID，便是后续人工处理工单。
@@ -248,7 +248,7 @@ cli\_wallet不仅提供了命令行接口，还提供了json rpc接口。 钱包
 
 其中method 传入命令名，params 数组传入参数清单\(无参数时，params传空数组\)， id为请求的标识，返回结果中的id和请求id一致。如果执行成功，结果会有 result ，否则会有 error
 
-cli\_wallet提供了4个查询交易历史的接口：get\_account\_history、 get\_relative\_account\_history、get\_account\_history\_by\_operations和get\_irreversible\_account\_history。推荐使用get\_irreversible\_account\_history接口，它只返回不可逆交易历史，并且包含每一笔交易的txID。4个接口在[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)里都有说明。以get\_irreversible\_account\_history为例，步骤如下：  
+cli\_wallet提供了4个查询交易历史的接口：`get_account_history`、 `get_relative_account_history`、`get_account_history_by_operations`和`get_irreversible_account_history`。推荐使用`get_irreversible_account_history`接口，它只返回不可逆交易历史，并且包含每一笔交易的txID。4个接口在[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)里都有说明。以`get_irreversible_account_history`为例，步骤如下：  
 1. 解锁钱包。  
 2. 根据帐户id查询交易历史。
 
@@ -269,7 +269,7 @@ curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "
 {"id":1,"jsonrpc":"2.0","result":null}
 ```
 
-#### 2. 调用钱包的get\_irreversible\_account\_historys接口， 查询帐户的不可逆交易历史，接口返回信息包含txID:
+#### 2. 调用钱包的`get_irreversible_account_historys`接口， 查询帐户的不可逆交易历史，接口返回信息包含txID:
 
 若没有调用unlock解锁钱包，则查询出的转帐交易memo是无法解密的。此处，只有交易双方才能解密memo。
 
@@ -359,9 +359,9 @@ curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "p
 
 #### 不可回退区块
 
-调用cli\_wallet的get\_dynamic\_global\_properties接口，查看当前最大的不可回退区块号\(也即最大的不可回退区块高度\)。小于此区块高度的区块，其包含的交易都是已经被确认不可回退的。
+调用cli\_wallet的`get_dynamic_global_properties`接口，查看当前最大的不可回退区块号\(也即最大的不可回退区块高度\)。小于此区块高度的区块，其包含的交易都是已经被确认不可回退的。
 
-cli\_wallet提供的get\_irreversible\_account\_history接口，返回的结果是不可回退的，即最终被确认过的交易。
+cli\_wallet提供的`get_irreversible_account_history`接口，返回的结果是不可回退的，即最终被确认过的交易。
 
 ```js
 curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "params": [], "id": 1}' http://127.0.0.1:8091/rpc
@@ -395,13 +395,13 @@ curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "para
 
 1. **区块同步时报错**
 
-   观察后台日志文件trusted\_node/logs/witness.log,  如果日志持续报错，如"unlinkable block", "block does not link to known chain"，这是区块同步出错了。
+   观察后台日志文件`trusted_node/logs/witness.log`,  如果日志持续报错，如`"unlinkable block", "block does not link to known chain"`，这是区块同步出错了。
 
    解决方法：
 
    1. 区块同步异常，有可能本地的区块链文件坏掉了。需要停止witness\_node程序，然后删除trusted\_node， 重新启动witness\_node。
 
-   2. 或者不需要删除trusted\_node目录，启动命令加上参数--resync-blockchain， 会重新同步区块。
+   2. 或者不需要删除trusted\_node目录，启动命令加上参数`--resync-blockchain`， 会重新同步区块。
 
 2. **如何正常关闭witness\_node**
 
@@ -435,14 +435,15 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log
 4. 不建议交易所提供类似GXS123456的memo，把memo作为帐户进行充值。**memo长度和内容无限制，建议memo长度超过10位，并且以数字开头**。
 5. 钱包的json rpc接口，帐户名需要传入小写，不能有大写字母。用户提现到公信宝钱包时，需要将绑定的帐户名转为小写。
 6. **人工处理用户充值问题**：未正确入帐的交易信息，交易所需要妥善保存下来，以备客服人工入帐。用户提交工单时，需要用户提供txID\(用户可以通过钱包查看当前转帐信息获得\)，txID可以保证用户充值转帐的唯一性。务必注意：**平台保存好人工处理过的txID, 同一txID只处理1次**。如果不同的注册用户使用同一txID提交工单的，属于欺骗！
-7. 系统中存在多种资产，其中资产id（asset\_id）1.3.1为GXS。监听用户充值时，请务必校验转帐交易中的asset\_id字段为1.3.1。
-8. 用户提现。调用transfer3处理用户提现时，转帐数量请传入字段串，加双引号。如下：
+7. 系统中存在多种资产，其中资产ID（asset\_id）1.3.1为GXS，ID 1.3.0为GXC 。监听不同的用户资产充值时，请务必校验转帐交易中的asset\_id字段。
+
+1. 用户提现。调用transfer3处理用户提现时，转帐数量请传入字段串，加双引号。如下：
    ```
    curl --data '{"jsonrpc": "2.0", "method": "transfer3", "params": ["from_account", "to_account", "100.01", "GXS", "", "GXS",  true], "id": 1}' http://127.0.0.1:8091/rpc
    ```
-9. GXS精度，为小数点后5位，即最小单位为0.00001 GXS。公信链中没有小数，数字在系统中被放大了10万倍，所以get\_irreversible\_account\_history接口返回的数字，比如转帐的数量，需要除以10万，才是真正的数量。
-10. 钱包状态为locked状态时只能查询，不能转帐，不能解密转帐备注。如果需要转帐或者查询交易历史，需要先unlock。
-11. **transfer3转帐时，第3个参数转帐数量如果包含小数，必须加双引号，否则转帐会失败。建议转帐数量统一加上双引号。**
+2. 资产精度，通常为小数点后5位\(`get_asset`接口中的precision字段为资产精度\)，即最小单位为0.00001。公信链中没有小数，数字在系统中被放大了10万倍，所以`get_irreversible_account_history`接口返回的数字，比如转帐的数量，需要除以10万，才是真正的数量。
+3. 钱包状态为locked状态时只能查询，不能转帐，不能解密转帐备注。如果需要转帐或者查询交易历史，需要先unlock。
+4. **transfer3转帐时，第3个参数转帐数量如果包含小数，必须加双引号，否则转帐会失败。建议转帐数量统一加上双引号。**
 
 ##### 相关文档：
 
