@@ -19,13 +19,10 @@
 sudo apt-get install ntp
 ```
 
-下载见证节点程序，选择其中一个下载即可。
+下载见证节点程序，请访问github release页面 https://github.com/gxchain/gxb-core/releases/latest。
 
-| 平台 | 下载地址 |
-| :--- | :--- |
-| 阿里云 | http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180404.tar.gz |
 
-解压程序，将程序放置你的deploy目录，然后执行命令：
+然后解压程序，将程序放置你的deploy目录，然后执行命令：
 
 ```
 tar zxvf gxb_1.0.180404.tar.gz
