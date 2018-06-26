@@ -19,7 +19,7 @@
 sudo apt-get install ntp
 ```
 
-下载见证节点程序，请访问github release页面 https://github.com/gxchain/gxb-core/releases/latest。
+下载见证节点程序，请访问github release页面 https://github.com/gxchain/gxb-core/releases/latest
 
 
 然后解压程序，将程序放置你的deploy目录，然后执行命令：
