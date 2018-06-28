@@ -12,7 +12,7 @@ cli\_wallet 通过 websocket 方式连接到 witness\_node， 管理钱包文件
 
 **操作系统**：  Ubuntu 14.04 LTS 64位系统，内核版本4.4.0-63-generic 以上。
 
-**硬件**： 内存 8GB+，硬盘50GB+。
+**硬件**： 内存 8GB+，硬盘100GB+。
 
 **依赖**：安装 NTP 服务：
 
@@ -50,23 +50,21 @@ nohup ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoin
 --partial-operations=true --data-transaction-lifetime=1  >>witness.out 2>&1 &
 ```
 
-witness\_node启动参数介绍如下：
+witness\_node主要参数介绍如下：
 
 ```
-# 指定数据及配置文件存储的目录
+# 数据及配置文件的目录
 --data-dir=trusted_node
 
-# 指定rpc服务侦听地址及端口(端口可修改)，127.0.0.1限定本地访问rpc服务，若不限定本地访问，可指定0.0.0.0
+# 内存中只跟踪指定帐户的交易历史，该选项可传入多次，跟踪多个帐户
+# 请将1.2.2999 替换成交易所的账户数字 ID（在轻钱包账户页面里，账号头像下面会显示一个数字）
+--track-account "\"1.2.2999\"" 
+
+# rpc服务侦听地址及端口(端口可修改)，127.0.0.1限定本地访问rpc服务，若不限定本地访问，可指定0.0.0.0
 --rpc-endpoint=127.0.0.1:28090
 
-# 用于连接p2p网络，此参数不建议修改
+# 用于连接p2p网络
 --p2p-endpoint=0.0.0.0:6789 
-
-# 输出日志文件，若无此参数，日志输出到控制台
---log-file 
-
-# 内存中只跟踪指定帐户的交易历史，该选项可传入多次，跟踪多个帐户。请将1.2.2999 替换成交易所的账户数字 ID（在轻钱包账户页面里，账号头像下面会显示一个数字）
---track-account "\"1.2.2999\"" 
 
 # 每个账户在内存中最多保存NUM条交易记录，默认是全部
 --max-ops-per-account=NUM 
@@ -74,19 +72,12 @@ witness\_node启动参数介绍如下：
 # 和--track-account / --max-ops-per-account 选项结合，可以进一步节省内存，建议带上此参数
 --partial-operations=true 
 
-# 数据交易相关的数据，内存中只保存最近1小时，建议交易所使用此选项，可明显节省内存占用
+# 数据交易相关的数据，内存中只保存最近1小时
 --data-transaction-lifetime=1
 
-& 表示程序后台运行
-
-# 重放所有已下载的区块并重建索引，比较耗时
---replay-blockchain
-
-# 删除所有已下载数据，重新同步区块
---resync-blockchain
 ```
 
-目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)和--partial-operations=true参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。
+**目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)、--partial-operations=true和--data-transaction-lifetime=1 参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。**
 
 ```
 # 请将1.2.2999 替换成交易所的账户数字 ID ,"1.2."表示类型是账户
@@ -94,7 +85,23 @@ witness\_node启动参数介绍如下：
 --partial-operations=true
 ```
 
-完全同步区块需要6小时左右。通过后台日志文件trusted\_node/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io)查看最新区块。
+完全同步区块需要6小时左右。
+通过后台日志文件```tail -f trusted\_node/logs/witness.log```可查看区块同步进度。
+```
+root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
+2018-06-28T03:43:03 th_a:invoke handle_block         handle_block ] Got block: #10731531 time: 2018-06-28T03:43:03 latency: 60 ms from: miner11  irreversible: 10731513 (-18)			application.cpp:489
+2018-06-28T03:43:06 th_a:invoke handle_block         handle_block ] Got block: #10731532 time: 2018-06-28T03:43:06 latency: 16 ms from: taffy  irreversible: 10731515 (-17)			application.cpp:489
+2018-06-28T03:43:09 th_a:invoke handle_block         handle_block ] Got block: #10731533 time: 2018-06-28T03:43:09 latency: 49 ms from: david12  irreversible: 10731515 (-18)			application.cpp:489
+2018-06-28T03:43:12 th_a:invoke handle_block         handle_block ] Got block: #10731534 time: 2018-06-28T03:43:12 latency: 42 ms from: miner6  irreversible: 10731516 (-18)			application.cpp:489
+2018-06-28T03:43:15 th_a:invoke handle_block         handle_block ] Got block: #10731535 time: 2018-06-28T03:43:15 latency: 10 ms from: sakura  irreversible: 10731516 (-19)			application.cpp:489
+2018-06-28T03:43:18 th_a:invoke handle_block         handle_block ] Got block: #10731536 time: 2018-06-28T03:43:18 latency: 57 ms from: miner9  irreversible: 10731517 (-19)			application.cpp:489
+2018-06-28T03:43:21 th_a:invoke handle_block         handle_block ] Got block: #10731537 time: 2018-06-28T03:43:21 latency: 56 ms from: robin-green  irreversible: 10731517 (-20)			application.cpp:489
+2018-06-28T03:43:24 th_a:invoke handle_block         handle_block ] Got block: #10731538 time: 2018-06-28T03:43:24 latency: 17 ms from: kairos  irreversible: 10731522 (-16)			application.cpp:489
+2018-06-28T03:43:27 th_a:invoke handle_block         handle_block ] Got block: #10731539 time: 2018-06-28T03:43:27 latency: 21 ms from: dennis1  irreversible: 10731524 (-15)			application.cpp:489
+2018-06-28T03:43:30 th_a:invoke handle_block         handle_block ] Got block: #10731540 time: 2018-06-28T03:43:30 latency: 17 ms from: aaron  irreversible: 10731524 (-16)			application.cpp:489
+2018-06-28T03:43:33 th_a:invoke handle_block         handle_block ] Got block: #10731541 time: 2018-06-28T03:43:33 latency: 23 ms from: caitlin  irreversible: 10731526 (-15)			application.cpp:489
+```
+
 
 区块同步完成后，可以运行命令行钱包cli\_wallet。
 
@@ -110,11 +117,8 @@ witness\_node启动参数介绍如下：
 cli\_wallet启动参数：
 
 ```
-# 连接见证人节点的websocket rpc地址
+# 连接witness_node节点的websocket rpc地址
 -s
-
-# 输出rpc日志文件
---enable-rpc-log
 
 # cli_wallet提供的rpc服务地址
 # 注意：不要配置为0.0.0.0，因为所有主机都可以访问你的钱包。
@@ -160,13 +164,25 @@ info
 
 ### 5. 设置命令行钱包cli\_wallet, 导入帐户活跃权限私钥
 
-如果你还没有帐户，需要先下载公信宝轻钱包，或者访问在线钱包，注册帐号\(记得备份，保存好私钥\)。
+如果你还没有帐户，有两种方式创建公信宝钱包帐户
+
+##### (1) 需要先下载公信宝轻钱包，或者访问在线钱包，注册帐号\(记得备份，保存好私钥\)。
 
 | 公信宝轻钱包下载地址 | [https://www.gxb.io/\#downLoad](https://www.gxb.io/#downLoad) |
 | :--- | :--- |
 | 在线钱包地址 | [https://wallet.gxb.io](https://wallet.gxb.io) |
 
 关于私钥和如何使用公信宝钱包，参考 [公信宝轻钱包使用手册](https://www.gxb.io/download/公信宝钱包使用操作说明.pdf)
+
+##### (2) 调用水龙头接口，创建帐户
+使用如下命令，创建一个钱包帐户：
+```
+# owner_key， active_key 和memo_key分别 是帐户仅限、活跃权限和备注仅限的公钥，可以相同
+# name是要注册的帐户名，建议帐户名包含数字或下划线
+curl 'https://opengateway.gxb.io/account/register' -H 'Content-type: application/json' -H 'Accept: application/json' -d '{"account":{"name":"gxb123","owner_key":"GXC5wQ4RtjouyobBV57vTx7boBj4Kt3BUxZEMsUD3TU369d3C9DqZ","active_key":"GXC7cPVyB9F1Pfiaaxw4nY3xKADo5993hEsTjFs294LKwhqsUrFZs","memo_key":"GXC7cPVyB9F1Pfiaaxw4nY3xKADo5993hEsTjFs294LKwhqsUrFZs","refcode":null,"referrer":null}}'
+```
+
+公私钥对可以在cli_wallet中使用```suggest_brain_key``` 命令生成。
 
 在命令行钱包执行命令：
 
@@ -175,6 +191,8 @@ info
 // 执行该命令后，私钥会加密保存在当前目录下的wallet.json文件中，此文件可作为钱包备份
 unlocked >>> import_key account_name wif_key true
 ```
+**[注意] 新创建的帐户，需要等区块同步完成后，才可以导入帐户私钥。**
+
 
 ```
 // 列出钱包已导入的帐户
