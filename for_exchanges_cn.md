@@ -66,23 +66,12 @@ witness\_node主要参数介绍如下：
 # 用于连接p2p网络
 --p2p-endpoint=0.0.0.0:6789 
 
-# 每个账户在内存中最多保存NUM条交易记录，默认是全部
---max-ops-per-account=NUM 
-
-# 和--track-account / --max-ops-per-account 选项结合，可以进一步节省内存，建议带上此参数
+# 交易所固定值为true
 --partial-operations=true 
 
 # 交易所固定值为1
 --data-transaction-lifetime=1
 
-```
-
-**目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)、--partial-operations=true和--data-transaction-lifetime=1 参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。**
-
-```
-# 请将1.2.2999 替换成交易所的账户数字 ID ,"1.2."表示类型是账户
---track-account="\"1.2.2999\""
---partial-operations=true
 ```
 
 完全同步区块需要6小时左右。
