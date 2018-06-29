@@ -245,6 +245,8 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 
 #### 2. 根据区块高度遍历区块，解析交易所账户的转帐交易历史，并获取交易的txID
 
+### 具体步骤如下：
+
 #### 1. 指定区块高度，获取区块:
 根据区块高度，获取区块内容，解析区块中operation id为0 (0代表转帐)的operation。
 ###### request：
