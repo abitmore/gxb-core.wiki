@@ -72,7 +72,7 @@ witness\_node主要参数介绍如下：
 # 和--track-account / --max-ops-per-account 选项结合，可以进一步节省内存，建议带上此参数
 --partial-operations=true 
 
-# 数据交易相关的数据，内存中只保存最近1小时
+# 交易所固定值为1
 --data-transaction-lifetime=1
 
 ```
