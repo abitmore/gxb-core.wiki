@@ -330,7 +330,10 @@ curl --data '{"jsonrpc": "2.0", "method": "get_block", "params": ["10602358"], "
     }],
     "block_id": "00a1c776fb947e39847c6dda3295cd66c85cca12",
     "signing_key": "GXC7VGmW2v1b6am1et5ruGyGRi7kVmXvRGHa8nanB9GQJ2zyQiZDV",
-    "transaction_ids": ["4814a59dc1b3cf02b81985d0db138d3b92108565", "47d8b4249ffce052cf8a57568002393ab84a3b8a"]
+    "transaction_ids": [                         // 交易的txID，和上面的transactions顺序一一对应
+    "4814a59dc1b3cf02b81985d0db138d3b92108565",
+    "47d8b4249ffce052cf8a57568002393ab84a3b8a"
+    ]
   }
 }
 ```
@@ -457,3 +460,6 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log
 3. [备用cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp)，脚本提供3个主网接入点，如果本地witness\_node暂时不可用，可以执行此脚本，连接主网接入点
 4. [公信宝冷钱包离线签名教程](https://doc.gxb.io/core/gxbleng-qian-bao-li-xian-qian-ming.html)
 5. [wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
+
+
+
