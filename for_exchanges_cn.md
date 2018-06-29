@@ -44,10 +44,9 @@ tar zxvf gxb_1.0.180619.tar.gz
 进入gxb目录，启动公信宝见证节点witness\_node
 
 ```bash
-# 可以使用2个参数，节省内存： --track-account 和 --partial-operations=true
-nohup ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" \
---p2p-endpoint="0.0.0.0:6789" --log-file --track-account "\"1.2.2999\""  --track-account "\"1.2.3000\"" \
---partial-operations=true --data-transaction-lifetime=1  >>witness.out 2>&1 &
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" \
+--p2p-endpoint="0.0.0.0:6789" --log-file --track-account "\"1.2.2999\""  \
+--partial-operations=true --data-transaction-lifetime=1  &
 ```
 
 witness\_node主要参数介绍如下：
@@ -66,16 +65,17 @@ witness\_node主要参数介绍如下：
 # 用于连接p2p网络
 --p2p-endpoint=0.0.0.0:6789 
 
-# 交易所固定值为true
---partial-operations=true 
-
-# 交易所固定值为1
---data-transaction-lifetime=1
-
 ```
 
-完全同步区块需要6小时左右。
-通过后台日志文件```tail -f trusted\_node/logs/witness.log```可查看区块同步进度。
+**目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)、--partial-operations=true和--data-transaction-lifetime=1 参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。**
+
+```
+# 请将1.2.2999 替换成交易所的账户数字 ID ,"1.2."表示类型是账户
+--track-account="\"1.2.2999\""
+--partial-operations=true
+```
+
+完全同步区块需要6小时左右。通过后台日志文件```tail -f trusted\_node/logs/witness.log```可查看区块同步进度, 如果在正常同步区块，日志信息大致是这样的：
 ```
 root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 2018-06-28T03:43:03 th_a:invoke handle_block         handle_block ] Got block: #10731531 time: 2018-06-28T03:43:03 latency: 60 ms from: miner11  irreversible: 10731513 (-18)			application.cpp:489
@@ -91,9 +91,6 @@ root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 2018-06-28T03:43:33 th_a:invoke handle_block         handle_block ] Got block: #10731541 time: 2018-06-28T03:43:33 latency: 23 ms from: caitlin  irreversible: 10731526 (-15)			application.cpp:489
 ```
 
-
-区块同步完成后，可以运行命令行钱包cli\_wallet。
-
 ### 4. 运行命令行钱包cli\_wallet
 
 命令行钱包cli\_wallet连接witness\_node:
@@ -101,22 +98,6 @@ root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 ```bash
 ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 --enable-rpc-log -r 127.0.0.1:8091 --data-dir=trusted_node
-```
-
-cli\_wallet启动参数：
-
-```
-# 连接witness_node节点的websocket rpc地址
--s
-
-# cli_wallet提供的rpc服务地址
-# 注意：不要配置为0.0.0.0，因为所有主机都可以访问你的钱包。
--r 127.0.0.1:8091
-
-# 运行在守护进程模式
--d 
-
-& 表示程序后台运行
 ```
 
 首先需要为钱包设置一个钱包密码\(这个密码是本地的，用来解锁钱包\)：
@@ -146,10 +127,11 @@ info
   ...
  }
  # head_block_age表示最新的区块时间，系统每3秒出一块
- # participation表示见证人参与率，见证人参与率必须大于70，网络才是正常的
 ```
 
+
 更多cli\_wallet接口，可以查看[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)。
+
 
 ### 5. 设置命令行钱包cli\_wallet, 导入帐户活跃权限私钥
 
@@ -180,7 +162,8 @@ curl 'https://opengateway.gxb.io/account/register' -H 'Content-type: application
 // 执行该命令后，私钥会加密保存在当前目录下的wallet.json文件中，此文件可作为钱包备份
 unlocked >>> import_key account_name wif_key true
 ```
-**[注意] 新创建的帐户，需要等区块同步完成后，才可以导入帐户私钥。**
+
+**[注意] 新创建的帐户，需要等区块同步完成后，才能够导入帐户私钥。**
 
 
 ```
@@ -191,6 +174,11 @@ unlocked >>> list_my_accounts
 ```
 // 查看帐户信息
 unlocked >>> get_account account_name
+```
+
+```
+// 根据帐户名，查询帐户id
+unlocked >>> get_account_id account_name
 ```
 
 ```
@@ -208,8 +196,8 @@ unlocked >>> transfer3 from_account to_account 100 GXS "" GXS true
 ```
 
 ```
-// 查询最新区块高度， 其中返回结果中head_block_number即最新区块高度
-unlocked >>> get_object 2.1.0
+// 查询最新区块高度， 其中返回结果中head_block_number即最新区块高度， last_irreversible_block_num为最大的不可逆区块高度
+unlocked >>> get_dynamic_global_properties
 ```
 
 ```
@@ -218,8 +206,13 @@ unlocked >>> get_block 881577
 ```
 
 ```
-// 根据资产名字，查询资产信息
+// 根据资产名字，查询资产信息，其中返回的id表示资产id
 locked >>> get_asset GXS
+```
+
+```
+// 解密备注信息
+unlocked >>> read_memo {"from":"GXC7KaX3ANpuENYHtqE5yeH8dHWPiv6HvqyCLhDWH7fow9i6Pm2q9","to":"GXC5Rtb4tTSVkweDefg9c8usmtsieFuWtYvTJyqgAwNFPjJTa21YN","nonce":"391619553965998","message":"64b5bd04cd6b774723fc7374fc87f970"}
 ```
 
 转帐命令行接口transfer3， 其中transfer3执行成功后，返回当前transaction的id
@@ -237,6 +230,7 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 
 上述命令启动后，需要再多敲一次回车，然后在shell中输入exit来退出终端。相关的控制台输出被重定向到wallet.out文件。
 
+
 ## 四、 查询账户的交易历史， 监听用户充值
 
 #### 1. 用户向交易所充值
@@ -249,19 +243,99 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
 6. 已经处理过的交易历史，记录下对应的txID，避免重复入帐
 7. 对于备注为空以及未成功入帐的交易历史，记录下txID，便是后续人工处理工单。
 
-#### 2. 通过账户查询账户的交易历史，以及获取交易的txID
+#### 2. 根据区块高度遍历区块，解析交易所账户的转帐交易历史，并获取交易的txID
 
-cli\_wallet不仅提供了命令行接口，还提供了json rpc接口。 钱包开启了 http rpc 方式的 API 服务时，效果与在钱包里输入命令相同。可以过wscat或者使用http客户端\(如curl\)来调用。
+#### 1. 指定区块高度，获取区块:
+根据区块高度，获取区块内容，解析区块中operation id为0 (0代表转帐)的operation。
+###### request：
 
-其中method 传入命令名，params 数组传入参数清单\(无参数时，params传空数组\)， id为请求的标识，返回结果中的id和请求id一致。如果执行成功，结果会有 result ，否则会有 error
+```js
+// unlock解锁钱包，其中my_password为解锁密码
+curl --data '{"jsonrpc": "2.0", "method": "get_block", "params": ["10602358"], "id": 1}' http://127.0.0.1:8091/rpc
+```
+###### response：
+```
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "previous": "00a1c775ed3178dc83bcfc5d698f26f9688a8759",
+    "timestamp": "2018-06-23T14:24:45",
+    "witness": "1.6.30",
+    "transaction_merkle_root": "70354884ed98afe396c0f1fb5ad26ae76c5b53e4",
+    "extensions": [],
+    "witness_signature": "203b89b24cafd0ffb5c84c639e82cbd2cc92f81c27c2d2985e29c926c59b5e985d404d000e2174b7b892ebef5d226680362e4f3f4c62e4792eb859c9cf4172efd0",
+    "transactions": [{
+      "ref_block_num": 51060,
+      "ref_block_prefix": 785119745,
+      "expiration": "2018-06-23T14:28:04",
+      "operations": [
+        [0, {                             // operation id为0的，表示转帐
+          "fee": {              // 矿工费
+            "amount": 1180,
+            "asset_id": "1.3.1"
+          },
+          "from": "1.2.688063", // 转出方帐户id
+          "to": "1.2.748971",   // 接收方帐户id
+          "amount": {           // 转帐数量
+            "amount": 536600,   // 转帐数量，区块上的数量是放大的，需要除以10万，实际转帐数量为: 536600 / 100000 = 5.36600
+            "asset_id": "1.3.1" // 转帐的资产id， 其中1.3.1表示GXS;  可以使用cli_wallet的get_symbol方法获取资产id
+          },
+          "memo": {             // 转帐的备注(memo) ，区块上是加密的，需要调用cli_wallet解密(只有转帐双方才可以解密)
+            "from": "GXC7KaX3ANpuENYHtqE5yeH8dHWPiv6HvqyCLhDWH7fow9i6Pm2q9",
+            "to": "GXC5Rtb4tTSVkweDefg9c8usmtsieFuWtYvTJyqgAwNFPjJTa21YN",
+            "nonce": "391619553965998",
+            "message": "64b5bd04cd6b774723fc7374fc87f970"
+          },
+          "extensions": []
+        }]
+      ],
+      "extensions": [],
+      "signatures": ["1f707f1385db9fa37809cfd2b4bdb667d3ef40440b4c3c9f15ecdc1c1decda3f7126a54a6ae5312630be467768f6282a8a112829001501ce160aa2f1b78d428153"],
+      "operation_results": [
+        [0, {}]
+      ]
+    }, {
+      "ref_block_num": 51061,
+      "ref_block_prefix": 3698864621,
+      "expiration": "2018-06-23T14:25:46",
+      "operations": [
+        [73, {
+          "proxy_memo": "QmRmU4teSRpPSMcr7x7yL4PWLBAhMwk7wQek1myXyab7aJ",
+          "fee": {
+            "amount": 100,
+            "asset_id": "1.3.5"
+          },
+          "request_params": {
+            "from": "1.2.3865",
+            "to": "1.2.3244",
+            "proxy_account": "1.2.693712",
+            "amount": {
+              "amount": 100000,
+              "asset_id": "1.3.5"
+            },
+            "percentage": 1000,
+            "memo": "30d0f933c2d8a21903066698e09f38f6",
+            "expiration": "2018-06-23T14:54:44",
+            "signatures": ["1f17fbddd8ca6bd86f8e4a3b942720fe5147e1d4a3862f5573b88585ac204611606dc616844db742d5d5f0cbaade5069244c1289b5798fc4c0c9e08c57ab24004a"]
+          },
+          "extensions": []
+        }]
+      ],
+      "extensions": [],
+      "signatures": ["2074388080f972f99e82cc7b0e5d5ccea18d16ba1fd4c5160ca9b5fb22b7b1ea28452631b23bc632899ae7d5922398c43fceea2a8458ae2734085f5425d5b40652"],
+      "operation_results": [
+        [0, {}]
+      ]
+    }],
+    "block_id": "00a1c776fb947e39847c6dda3295cd66c85cca12",
+    "signing_key": "GXC7VGmW2v1b6am1et5ruGyGRi7kVmXvRGHa8nanB9GQJ2zyQiZDV",
+    "transaction_ids": ["4814a59dc1b3cf02b81985d0db138d3b92108565", "47d8b4249ffce052cf8a57568002393ab84a3b8a"]
+  }
+}
+```
 
-cli\_wallet提供了4个查询交易历史的接口：`get_account_history`、 `get_relative_account_history`、`get_account_history_by_operations`和`get_irreversible_account_history`。推荐使用`get_irreversible_account_history`接口，它只返回不可逆交易历史，并且包含每一笔交易的txID。4个接口在[wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)里都有说明。以`get_irreversible_account_history`为例，步骤如下：  
-1. 解锁钱包。  
-2. 根据帐户id查询交易历史。
-
-**详细过程如下，以帐户gxb-light为例**：
-
-#### 1. 解锁钱包:
+#### 2. 解锁钱包:
 
 ###### request：
 
@@ -276,99 +350,27 @@ curl --data '{"jsonrpc": "2.0", "method": "unlock", "params": ["my_password"], "
 {"id":1,"jsonrpc":"2.0","result":null}
 ```
 
-#### 2. 调用钱包的`get_irreversible_account_historys`接口， 查询帐户的不可逆交易历史，接口返回信息包含txID:
+#### 3. 调用钱包的`read_memo`接口， 解密备注(memo）:
 
 若没有调用unlock解锁钱包，则查询出的转帐交易memo是无法解密的。此处，只有交易双方才能解密memo。
 
 ###### request:
 
 ```js
-// 调用参数：get_irreversible_account_history <account_name> <[operation types]> <start> <limit>
-// <account_name> 为帐户名或者帐户id，帐户名需要为小写
-// <[operation types]> 为筛选用的operation type数组，只查询指定类型的交易历史，若传入空[]，则表示获取全部类型的交易历史；如果只查询转帐交易历史，可以传入[0] 
-// <start> 为起始序号，最早一笔交易历史序号为1 
-// <limit> 为limit，表示获取limit笔交易历史
-// get_irreversible_account_history接口返回结果中，包含详细交易历史，和下一次翻页查询时的起始序号(start参数)
-curl --data '{"jsonrpc": "2.0", "method": "get_irreversible_account_history", "params": ["gxb-light",[0], 1, 10], "id": 1}' http://127.0.0.1:8091/rpc
+curl --data '{"jsonrpc": "2.0", "method": "read_memo", "params": [{"from":"GXC7KaX3ANpuENYHtqE5yeH8dHWPiv6HvqyCLhDWH7fow9i6Pm2q9","to":"GXC5Rtb4tTSVkweDefg9c8usmtsieFuWtYvTJyqgAwNFPjJTa21YN","nonce":"391619553965998","message":"64b5bd04cd6b774723fc7374fc87f970"}], "id": 1}' http://127.0.0.1:8091/rpc
 ```
 
 ###### response:
 
 ```js
-{
-  "id": 1,
-  "jsonrpc": "2.0",
-  "result": {
-    "next_start_sequence":28，// 下一次调用get_irreversible_account_history时，需要传入的起始序号(start参数)
-    "result_count":10，// 筛选后实际返回的记录数量，若小于limit，则表示已经查询到最新的交
-    "details": [{ //  返回的details是一个数组，每个item是一笔交易
-      "memo": "abcdef196702323",  // 此为解密过的memo，只有交易双方才能解密memo
-      "description": "Transfer 3099 GXS from gxb-light to yunbi-gxs -- Memo: 196702323   (Fee: 0.09493 GXS)", //交易描述
-      "op": {  // 交易中包含的操作
-        "id": "1.11.3436",
-        "op": [0, {// 序号0表示转帐
-          "fee": {
-            "amount": 9493,// 操作的手续费为(9493/100000) GXS，数字要除以100000
-            "asset_id": "1.3.1" //  资产1.3.1是GXS
-          },
-          "from": "1.2.3054",// 转帐的发起帐户
-          "to": "1.2.2999",// 转帐的接收帐户
-          "amount": {
-            "amount": 300000,  // 转帐金额为(300000/100000) 即3个GXS ，数字要除以100000
-            "asset_id": "1.3.1"
-          },
-          "memo": {
-            "from": "GXC68o9LkFKv5ihSt6z9oTmc7wVALUmT5Kd75BTy9rMp38wSuWU5N",
-            "to": "GXC5yRwAseZhPBorMmxXhQvmvsDzoJJbQnau5fFboGr5V2zGZPWsk",
-            "nonce": "384187316390066",
-            "message": "1c05a47a362361c0cf2dba52d08f3517"  // 此为加密的memo
-          },
-          "extensions": []
-        }],
-        "result": [0, {}],
-        "block_num": 1115034, // 交易被打包进哪个区块，所属的区块号(区块高度)
-        "trx_in_block": 0,// 交易在区块中的索引位置
-        "op_in_trx": 0,
-        "virtual_op": 3482
-      },
-      "transaction_id": "f9f8f8359c59ac1341516facdf30c98fd5d57b5b"
-    }, {
-      "memo": "",
-      "description": "Transfer 7100 GXS from yunbi-gxs to gxb-light   (Fee: 1 GXC)",
-      "op": {
-        "id": "1.11.3331",
-        "op": [0, {
-          "fee": {
-            "amount": 100000,
-            "asset_id": "1.3.0"
-          },
-          "from": "1.2.2999",
-          "to": "1.2.3054",
-          "amount": {
-            "amount": 710000000,
-            "asset_id": "1.3.1"
-          },
-          "extensions": []
-        }],
-        "result": [0, {}],
-        "block_num": 1000766,
-        "trx_in_block": 0,
-        "op_in_trx": 0,
-        "virtual_op": 3377
-      },
-      "transaction_id": "7c64c51ee931043ca1bc6791efc942e94b8236af"
-    }]
-  }
-}
+{"id":1,"jsonrpc":"2.0","result":"1abdfafdsfsf"}
 ```
 
-**注意：对交易所来说，转帐操作的资产id必须要是1.3.1\(GXS\)。**
+#### 最大不可逆区块高度
 
-#### 不可回退区块
+调用cli\_wallet的`get_dynamic_global_properties`接口，查看当前最大不可逆区块高度\(也即最大的不可回退区块高度\)。
+小于此区块高度的区块，其包含的交易都是已经被确认不可回退的，即是最终被确认的。
 
-调用cli\_wallet的`get_dynamic_global_properties`接口，查看当前最大的不可回退区块号\(也即最大的不可回退区块高度\)。小于此区块高度的区块，其包含的交易都是已经被确认不可回退的。
-
-cli\_wallet提供的`get_irreversible_account_history`接口，返回的结果是不可回退的，即最终被确认过的交易。
 
 ```js
 curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "params": [], "id": 1}' http://127.0.0.1:8091/rpc
@@ -430,10 +432,6 @@ curl --data '{"jsonrpc": "2.0", "method": "get_dynamic_global_properties", "para
 nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log -r 127.0.0.1:8091 -d >>wallet.out 2>1 &
 ```
 
-1. cli\_wallet连接witness\_node时，返回"Timer Expired"连接失败。 原因是开启了ufw，可以关闭ufw并reboot， 或者自行配置ufw。
-
-2. 建议使用脚本启动程序\(脚本中的帐户id需要做修改\)： [witness\_node启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/witness_start.sh) 和 [cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/wallet_start.sh)
-
 ## 六、注意事项
 
 1. 用户充值。每笔转账可以带一个备注\(memo\)，交易所通过这个备注来区分是哪个用户的充值。具体备注与交易所用户关联关系，请交易所自行设定。备注是加密的，只有转帐双方才可以解密。
@@ -459,6 +457,3 @@ nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090  --enable-rpc-log
 3. [备用cli\_wallet启动脚本](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/script/start_backup_wallet.exp)，脚本提供3个主网接入点，如果本地witness\_node暂时不可用，可以执行此脚本，连接主网接入点
 4. [公信宝冷钱包离线签名教程](https://doc.gxb.io/core/gxbleng-qian-bao-li-xian-qian-ming.html)
 5. [wallet api说明文档](https://doc.gxb.io/core/ming-ling-xing-qian-bao-cli-wallet-api-shuo-ming.html)
-
-
-
