@@ -2,34 +2,60 @@ Ubuntu 14.04 LTS Build and Install Instructions
 
 ===============================
 
-1. Install gcc5
+1. Install clang 4.0
 ```
-sudo apt-get install software-properties-common
-
-# install gcc5 on ubuntu 14.04
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt-get install gcc-5 g++-5
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 60 --slave /usr/bin/g++ g++ /usr/bin/g++-5
+apt-get install software-properties-common
+apt-add-repository "deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main"
+apt-get update
+apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 ```
 
 2. Install dependencies:
 ```
-sudo apt-get install cmake make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp
+apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen
 ```
 
-3. Build Boost 1.57.0 
-The Boost which ships with Ubuntu 14.04 is too old.  You need to download the Boost tarball for Boost 1.57.0.
+3. Install cmake
 ```
-wget 'https://raw.githubusercontent.com/gxchain/gxb-core/master/script/boost_install.sh' -O boost_install.sh
-sudo bash boost_install.sh
+cd /tmp && wget https://cmake.org/files/v3.11/cmake-3.11.0-Linux-x86_64.sh
+mkdir -p /opt/cmake && chmod +x /tmp/cmake-3.11.0-Linux-x86_64.sh
+bash /tmp/cmake-3.11.0-Linux-x86_64.sh --prefix=/opt/cmake --skip-license
+ln -sfT /opt/cmake/bin/cmake /usr/local/bin/cmake
 ```
 
-4. Build GXB-Core
+4. Install boost 1.67
 ```
-git clone https://github.com/gxchain/gxb-core.git
-cd gxb-core
+wget https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.gz/download -O  boost_1_67_0.tar.gz
+tar -zxvf boost_1_67_0.tar.gz && cd boost_1_67_0 && chmod +x bootstrap.sh
+./bootstrap.sh --prefix=/usr
+./b2 --buildtype=complete install
+```
+
+5. Install llvm with wasm
+```
+mkdir  ~/wasm-compiler && cd ~/wasm-compiler
+git clone --depth 1 --single-branch --branch release_40 https://github.com/llvm-mirror/llvm.git
+cd llvm/tools
+git clone --depth 1 --single-branch --branch release_40 https://github.com/llvm-mirror/clang.git
+cd .. && mkdir -p build && cd build
+cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BUILD= -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly -DCMAKE_BUILD_TYPE=Release ..
+make -j4 install
+```
+
+6. Build GXB-Core
+```
+git clone https://github.com/gxchain/gxb-core
+cd gxb-core && git checkout dev_master
 git submodule update --init --recursive
-cmake -DOPENSSL_ROOT_DIR=/usr/bin -DOPENSSL_INCLUDE_DIR=/usr/include/openssl -DOPENSSL_LIBRARIES=/usr/lib/openssh -DCMAKE_BUILD_TYPE=RelWithDebInfo .
-make
+
+export WASM_ROOT=~/opt/wasm
+export C_COMPILER=clang
+export CXX_COMPILER=clang++
+
+mkdir -p build &&  cd build
+cmake -DWASM_ROOT=${WASM_ROOT} -DOPENSSL_ROOT_DIR=/usr/include/openssl \
+     -DCMAKE_CXX_COMPILER="${CXX_COMPILER}" -DCMAKE_C_COMPILER="${C_COMPILER}" \
+     -DOPENSSL_INCLUDE_DIR=/usr/include/openssl -DOPENSSL_LIBRARIES=/usr/lib/openssh -DCMAKE_BUILD_TYPE=Release ..
+
+make -j4
 ```
