@@ -5,24 +5,25 @@ OS X Build Instructions
 1. Install Homebrew by following the instructions here: http://brew.sh/
 
 2. Initialize Homebrew:
-   ```
-   brew doctor
-   brew update
-   ```
+```
+brew doctor
+brew update
+```
 
 3. Install dependencies:
-   ```
+
+```
 brew install cmake@3.11 openssl wget git openssl autoconf automake doxygen libtool llvm@4
-   ```
+```
 
 4. Install boost 1.57
-   ```
+```
 wget https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.gz/download -O  boost_1_67_0.tar.gz
 tar -zxvf boost_1_67_0.tar.gz
 cd boost_1_67_0 && chmod +x bootstrap.sh
 ./bootstrap.sh 
 ./b2 --buildtype=complete install toolset=clang cxxflags="-arch x86_64" linkflags="-arch x86_64" 
-   ```
+```
 
 5. Install cmake
 ```
@@ -45,7 +46,7 @@ make -j4 install
 ```
 
 7. Build GXB-Core:
-   ```
+```
 git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
 git submodule update --init --recursive
@@ -56,4 +57,4 @@ mkdir -p build &&  cd build
 cmake -DLLVM_DIR=$LLVM_DIR -DWASM_ROOT=$WASM_ROOT -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl/include -DOPENSSL_LIBRARIES=/usr/local/opt/openssl/lib -DCMAKE_BUILD_TYPE=Release ..
 make -j4
 sudo make install
-   ```
+```
