@@ -49,8 +49,8 @@ cd gxb-core && git checkout dev_master
 git submodule update --init --recursive
 
 export WASM_ROOT=~/opt/wasm
-export C_COMPILER=clang
-export CXX_COMPILER=clang++
+export C_COMPILER=clang-4.0
+export CXX_COMPILER=clang++-4.0
 
 mkdir -p build &&  cd build
 cmake -DWASM_ROOT=${WASM_ROOT} -DOPENSSL_ROOT_DIR=/usr/include/openssl \
