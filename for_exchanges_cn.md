@@ -44,8 +44,7 @@ tar zxvf gxb_ubuntu_1.0.180619.tar.gz
 进入gxb目录，启动公信宝见证节点witness\_node
 
 ```bash
-./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" \
---p2p-endpoint="0.0.0.0:6789" --log-file  &
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --log-file &
 ```
 
 witness\_node主要参数介绍如下：
@@ -56,10 +55,6 @@ witness\_node主要参数介绍如下：
 
 # rpc服务侦听地址及端口(端口可修改)，127.0.0.1限定本地访问rpc服务，若不限定本地访问，可指定0.0.0.0
 --rpc-endpoint=127.0.0.1:28090
-
-# 用于连接p2p网络
---p2p-endpoint=0.0.0.0:6789 
-
 ```
 
 完全同步区块需要6小时左右。通过后台日志文件```tail -f trusted_node/logs/witness.log```可查看区块同步进度, 如果在正常同步区块，日志信息大致是这样的：
