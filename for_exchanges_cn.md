@@ -28,15 +28,15 @@ sudo apt-get install ntp
 
 | 平台 | 下载地址 |
 | :--- | :--- |
-| github | [https://github.com/gxchain/gxb-core/releases/download/1.0.180619/gxb\_1.0.180619.tar.gz](https://github.com/gxchain/gxb-core/releases/download/1.0.180619/gxb_1.0.180619.tar.gz) |
-| 阿里云 | [http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb\_1.0.180619.tar.gz](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_1.0.180619.tar.gz) |
+| github | [https://github.com/gxchain/gxb-core/releases/download/1.0.180619/gxb\_ubuntu\_1.0.180619.tar.gz](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_ubuntu_1.0.180619.tar.gz) |
+| 阿里云 | [http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb\_ubuntu\_1.0.180619](http://gxb-package.oss-cn-hangzhou.aliyuncs.com/gxb-core/gxb_ubuntu_1.0.180619.tar.gz) |
 
 ### 2. 解压程序
 
 将程序放置你的deploy目录，然后执行命令：
 
 ```bash
-tar zxvf gxb_1.0.180619.tar.gz
+tar zxvf gxb_ubuntu_1.0.180619.tar.gz
 ```
 
 ### 3. 启动见证节点witness\_node， 同步数据
@@ -45,8 +45,7 @@ tar zxvf gxb_1.0.180619.tar.gz
 
 ```bash
 ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" \
---p2p-endpoint="0.0.0.0:6789" --log-file --track-account "\"1.2.2999\""  \
---partial-operations=true --data-transaction-lifetime=1  &
+--p2p-endpoint="0.0.0.0:6789" --log-file  &
 ```
 
 witness\_node主要参数介绍如下：
@@ -54,10 +53,6 @@ witness\_node主要参数介绍如下：
 ```
 # 数据及配置文件的目录
 --data-dir=trusted_node
-
-# 内存中只跟踪指定帐户的交易历史，该选项可传入多次，跟踪多个帐户
-# 请将1.2.2999 替换成交易所的账户数字 ID（在轻钱包账户页面里，账号头像下面会显示一个数字）
---track-account "\"1.2.2999\"" 
 
 # rpc服务侦听地址及端口(端口可修改)，127.0.0.1限定本地访问rpc服务，若不限定本地访问，可指定0.0.0.0
 --rpc-endpoint=127.0.0.1:28090
@@ -67,15 +62,7 @@ witness\_node主要参数介绍如下：
 
 ```
 
-**目前全节点程序占用内存20GB+，运行时务必带上--track-account account\_id\(此处为1.2.x格式的帐户id\)、--partial-operations=true和--data-transaction-lifetime=1 参数，内存中只保存交易所帐户的交易历史，内存可以控制在4GB。**
-
-```
-# 请将1.2.2999 替换成交易所的账户数字 ID ,"1.2."表示类型是账户
---track-account="\"1.2.2999\""
---partial-operations=true
-```
-
-完全同步区块需要6小时左右。通过后台日志文件```tail -f trusted\_node/logs/witness.log```可查看区块同步进度, 如果在正常同步区块，日志信息大致是这样的：
+完全同步区块需要6小时左右。通过后台日志文件```tail -f trusted_node/logs/witness.log```可查看区块同步进度, 如果在正常同步区块，日志信息大致是这样的：
 ```
 root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 2018-06-28T03:43:03 th_a:invoke handle_block         handle_block ] Got block: #10731531 time: 2018-06-28T03:43:03 latency: 60 ms from: miner11  irreversible: 10731513 (-18)			application.cpp:489
