@@ -44,7 +44,7 @@ tar zxvf gxb_ubuntu_1.0.180619.tar.gz
 进入gxb目录，启动公信宝见证节点witness\_node
 
 ```bash
-./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --log-file &
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" &
 ```
 
 witness\_node主要参数介绍如下：
