@@ -78,8 +78,7 @@ root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 命令行钱包cli\_wallet连接witness\_node:
 
 ```bash
-./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
---enable-rpc-log -r 127.0.0.1:8091 --data-dir=trusted_node
+./programs/cli_wallet/cli_wallet --data-dir=trusted_node -s ws://127.0.0.1:28090 -r 127.0.0.1:8091 
 ```
 
 首先需要为钱包设置一个钱包密码\(这个密码是本地的，用来解锁钱包\)：
@@ -206,8 +205,8 @@ unlocked >>> read_memo {"from":"GXC7KaX3ANpuENYHtqE5yeH8dHWPiv6HvqyCLhDWH7fow9i6
 重新启动cli\_wallet，启动时带上参数 -d &， 以daemon模式运行，如下：
 
 ```
-nohup ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
---enable-rpc-log -r 127.0.0.1:8091 -d >>wallet.out 2>1 &
+nohup ./programs/cli_wallet/cli_wallet --data-dir=trusted_node -s ws://127.0.0.1:28090 -r 127.0.0.1:8091 
+ -d >>wallet.out 2>1 &
 ```
 
 上述命令启动后，需要再多敲一次回车，然后在shell中输入exit来退出终端。相关的控制台输出被重定向到wallet.out文件。
