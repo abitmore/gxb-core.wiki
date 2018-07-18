@@ -73,6 +73,18 @@ root@iZbp1biztyjfqwug9wq9fpZ:~/opt/gxb# tail -f trusted_node/logs/witness.log
 2018-06-28T03:43:33 th_a:invoke handle_block         handle_block ] Got block: #10731541 time: 2018-06-28T03:43:33 latency: 23 ms from: caitlin  irreversible: 10731526 (-15)			application.cpp:489
 ```
 
+[注意] 以上witness_node启动，默认不保存帐户交易历史，如果需要保存帐户交易历史，可以增加启动参数：
+
+```
+# 只保存交易所帐户的交易历史（其中1.2.xxx替换为交易所帐户id）
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090"  --track-account "\"1.2.xxx\"" --partial-operations=true &
+
+# 保存所有帐户的交易历史（会占用大量内存，建议机器物理内存配置64GB）
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --max-ops-per-account=10000000 --partial-operations=false &
+
+```
+
+
 ### 4. 运行命令行钱包cli\_wallet
 
 命令行钱包cli\_wallet连接witness\_node:
