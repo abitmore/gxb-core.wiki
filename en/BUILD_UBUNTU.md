@@ -12,7 +12,7 @@ apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 
 2. Install dependencies:
 ```
-apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libstdc++-dev libstdc++-4.8-dev  libstdc++6
+apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libstdc++-4.8-dev  libstdc++6
 ```
 
 3. Install cmake
