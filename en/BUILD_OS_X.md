@@ -2,21 +2,19 @@ OS X Build Instructions
 
 ===============================
 
-1. Install Homebrew by following the instructions here: http://brew.sh/
-
-2. Initialize Homebrew:
+1. Install Homebrew
 ```
-brew doctor
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+2. Install dependencies:
+
+```
 brew update
-```
-
-3. Install dependencies:
-
-```
 brew install cmake@3.11 openssl wget git openssl autoconf automake doxygen libtool llvm@4
 ```
 
-4. Install boost 1.57
+3. Install boost 1.67
 ```
 wget https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.gz/download -O  boost_1_67_0.tar.gz
 tar -zxvf boost_1_67_0.tar.gz
@@ -25,7 +23,7 @@ cd boost_1_67_0 && chmod +x bootstrap.sh
 ./b2 --buildtype=complete install toolset=clang cxxflags="-arch x86_64" linkflags="-arch x86_64" 
 ```
 
-5. Install cmake
+4. Install cmake
 ```
 cd /tmp && wget https://cmake.org/files/v3.11/cmake-3.11.0-Linux-x86_64.sh
 mkdir -p /opt/cmake && chmod +x /tmp/cmake-3.11.0-Linux-x86_64.sh
@@ -33,7 +31,7 @@ bash /tmp/cmake-3.11.0-Linux-x86_64.sh --prefix=/opt/cmake --skip-license
 ln -s /opt/cmake/bin/cmake /usr/local/bin/cmake
 ```
 
-6. Install llvm with wasm
+5. Install llvm with wasm
 ```
 mkdir  ~/wasm-compiler
 cd ~/wasm-compiler
@@ -45,7 +43,7 @@ cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BU
 make -j4 install
 ```
 
-7. Build GXB-Core:
+6. Build GXB-Core:
 ```
 git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
