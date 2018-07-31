@@ -71,5 +71,12 @@ GXB-Core has a variety of operations besides simple transfers of funds. And each
     league_data_product_update: 66,
     league_create: 67,
     league_update: 68
+    datasource_copyright_clear_operation:69   
+    data_transaction_complain_operation:70
+    balance_lock_operation:71
+    balance_unlock_operation:72
+    proxy_transfer_operation:73
+    contract_deploy_operation:74
+    contract_call_operation:75
 }
 ```
