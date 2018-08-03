@@ -11,7 +11,7 @@ OS X Build Instructions
 
 ```
 brew update
-brew install cmake@3.11 openssl wget git openssl autoconf automake doxygen libtool llvm@4
+brew install cmake openssl wget git openssl autoconf automake doxygen libtool llvm@4
 ```
 
 3. Install boost 1.67
