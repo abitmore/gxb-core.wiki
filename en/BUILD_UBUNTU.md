@@ -12,7 +12,7 @@ apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 
 2. Install dependencies:
 ```
-apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libstdc++6
+apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev
 
 ```
 
@@ -29,8 +29,8 @@ ln -sfT /opt/cmake/bin/cmake /usr/local/bin/cmake
 ```
 wget https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.gz/download -O  boost_1_67_0.tar.gz
 tar -zxvf boost_1_67_0.tar.gz && cd boost_1_67_0 && chmod +x bootstrap.sh
-./bootstrap.sh --prefix=/usr
-./b2 --buildtype=complete install
+./bootstrap.sh --with-toolset=clang --prefix=/usr
+./b2 --buildtype=complete install toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++"
 ```
 
 5. Install llvm with wasm
@@ -60,11 +60,4 @@ cmake -DWASM_ROOT=${WASM_ROOT} -DOPENSSL_ROOT_DIR=/usr/include/openssl \
      -DOPENSSL_INCLUDE_DIR=/usr/include/openssl -DOPENSSL_LIBRARIES=/usr/lib/openssh -DCMAKE_BUILD_TYPE=Release ..
 
 make -j4
-```
-
-for ubuntu 14.04:
-```
-add-apt-repository ppa:ubuntu-toolchain-r/test
-apt-get update
-apt-get install libstdc++-7-dev
 ```
