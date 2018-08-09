@@ -66,5 +66,5 @@ for ubuntu 14.04:
 ```
 add-apt-repository ppa:ubuntu-toolchain-r/test
 apt-get update
-apt-get install libstdc++-6-dev
+apt-get install libstdc++-7-dev
 ```
