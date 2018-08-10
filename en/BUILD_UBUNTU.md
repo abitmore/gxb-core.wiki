@@ -14,6 +14,9 @@ apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 ```
 apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev
 
+add-apt-repository ppa:ubuntu-toolchain-r/test
+apt-get update
+apt-get install libstdc++-6-dev
 ```
 
 
