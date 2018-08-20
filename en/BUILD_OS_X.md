@@ -50,7 +50,7 @@ cd gxb-core && git checkout master
 git submodule update --init --recursive
 
 export LLVM_DIR=/usr/local/Cellar/llvm@4/4.0.1/lib/cmake/llvm
-export WASM_ROOT=~/opt/wasm/llvm
+export WASM_ROOT=~/opt/wasm
 mkdir -p build &&  cd build
 cmake -DLLVM_DIR=$LLVM_DIR -DWASM_ROOT=$WASM_ROOT -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl/include -DOPENSSL_LIBRARIES=/usr/local/opt/openssl/lib -DCMAKE_BUILD_TYPE=Release ..
 make -j4
