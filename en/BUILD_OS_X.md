@@ -25,6 +25,7 @@ cd boost_1_67_0 && chmod +x bootstrap.sh
 
 4. Install cmake
 ```
+# if your cmake version >= 3.11, skip this step! 
 cd /tmp && wget https://cmake.org/files/v3.11/cmake-3.11.0-Linux-x86_64.sh
 mkdir -p /opt/cmake && chmod +x /tmp/cmake-3.11.0-Linux-x86_64.sh
 bash /tmp/cmake-3.11.0-Linux-x86_64.sh --prefix=/opt/cmake --skip-license
