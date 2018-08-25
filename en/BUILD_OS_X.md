@@ -16,7 +16,7 @@ brew install cmake openssl wget git openssl autoconf automake doxygen libtool ll
 
 3. Install boost 1.67
 ```
-wget https://sourceforge.net/projects/boost/files/boost/1.67.0/boost_1_67_0.tar.gz/download -O  boost_1_67_0.tar.gz
+wget https://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.gz -O  boost_1_67_0.tar.gz
 tar -zxvf boost_1_67_0.tar.gz
 cd boost_1_67_0 && chmod +x bootstrap.sh
 ./bootstrap.sh 
