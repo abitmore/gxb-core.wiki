@@ -28,7 +28,7 @@ tar zxvf gxb_ubuntu_1.0.180820.beta.tar.gz
 ### 2. 启动节点
 
 ``` bash
-cd gxb
+# 同步节点启动命令
 ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" &
 ```
 
