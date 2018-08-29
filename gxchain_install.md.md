@@ -6,7 +6,6 @@
 - 内存: 8GB+
 - 硬盘: 100GB+
 
-::: warning 依赖提示
 GXChain 依赖安装：
 
 ```
@@ -15,7 +14,6 @@ add-apt-repository ppa:ubuntu-toolchain-r/test
 apt-get update
 apt-get install libstdc++-7-dev
 ```
-:::
 
 ## 节点安装
 
@@ -38,11 +36,10 @@ cd gxb
 - 启动了一个节点监听在 `127.0.0.1:28090`
 - 指定了区块信息保存在 `./trusted_node` 目录下
 
-::: warning 友情提示
+
 友情提示
 - 同步区块大约需要 **10+个小时**
 - 如果是节点升级，程序会自动判断是否需要replay区块
-:::
 
 ### 3. 查看日志
 
