@@ -3,8 +3,8 @@
 
 github release: https://github.com/gxchain/gxb-core/releases/tag/v1.0.180929
 
-本次更新有db升级，程序启动时会自动replay区块，大约需要20小时。升级期间，GXChain上发行的资产，需要停止充值和提现。
-
+本次更新有db升级，程序启动时会自动replay区块，大约需要20小时。
+如果业务涉及到GXChain上资产的充值和提现，可以使用新版本程序部署一个新节点，待区块同步完成后，将服务切换到新节点。
 
 ## 升级步骤
 
