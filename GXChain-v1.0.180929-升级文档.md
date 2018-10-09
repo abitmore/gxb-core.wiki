@@ -34,15 +34,14 @@ tar zxvf gxb_ubuntu_1.0.180929.tar.gz
 * partial-operations 默认值由false改为true，默认不保存不相关的operation history，以节省内存。 
 * 增加了启动参数fast-replay，replay区块时会有加速，建议带上此参数  
 
+
 ```
 # 如果之前的启动参数里有track-account， 需要带上max-ops-per-account 和partial-operations 使用如下命令启动
 # --track-account 表示只跟踪指定帐户的交易历史
 # --max-ops-per-account=-1 表示保存帐户所有的operation history
-# --partial-operations
-./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --p2p-endpoint="0.0.0.0:6789"  --track-account "\"1.2.545632\"" --track-account "\"1.2.167403\"" --max-ops-per-account=-1  --fast-replay  &
-
+# --partial-operations=true 会删除不相关的交易历史，节省内存，建议设置为true。如果设置为false会占用大量内存，有可能会导致内存耗尽
+./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --p2p-endpoint="0.0.0.0:6789"  --track-account "\"1.2.545632\"" --track-account "\"1.2.167403\"" --max-ops-per-account=-1  --fast-replay &
 
 # 不保存交易历史，最节省内存，可以按如下方式启动：
 ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint="127.0.0.1:28090" --p2p-endpoint="0.0.0.0:6789" --fast-replay &
 ```
-    
