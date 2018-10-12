@@ -1,70 +1,81 @@
-# 如何成为一个出块的活跃见证人节点
+# 成为公信节点
 
-本文档介绍了如何在公信链网络中成为一个出块的活跃见证人节点。
+本文档介绍了如何在GXChain网络中成为一个公信节点
 
-## 流程简介
+## 1.部署并启动见证人节点
 
-1. 部署并启动见证人节点
-2. 向钱包导入账户和资金
-3. 将账户升级为终身会员
-4. 注册成为新的见证人
-5. 为新的见证人投票
-6. 添加新的见证人，运行见证人节点
+### 环境要求
 
-### 1.部署并启动见证人节点
+- 系统: **macOS / Ubuntu 14.04 64-bit**, **4.4.0-63-generic** 以上内核
+- 内存: 8GB+
+- 硬盘: 100GB+
 
-部署使用 Ubuntu 14.04 LTS 64位系统，内存16GB+, 硬盘100GB+。要保证系统正常运行，需要保证服务器系统时间正确， 安装 NTP 服务:
+::: warning 依赖安装
 
-```
+* 安装ntp
+``` bash
 sudo apt-get install ntp
+# macOS安装ntp:  brew install ntp
 ```
 
-下载见证节点程序，请访问github release页面 https://github.com/gxchain/gxb-core/releases/latest
-
-
-然后解压程序，将程序放置你的deploy目录，然后执行命令：
-
+* 安装libstdc++-7-dev
+```bash
+# Ubuntu系统需要安装, macOS不需要
+apt-get update
+apt-get install software-properties-common
+add-apt-repository ppa:ubuntu-toolchain-r/test
+apt-get update
+apt-get install libstdc++-7-dev
 ```
-tar zxvf gxb_1.0.180404.tar.gz
-cd gxb
+
+:::
+
+
+### 下载安装包
+
+``` bash
+curl 'https://raw.githubusercontent.com/gxchain/gxb-core/dev_master/script/gxchain_install.sh' | bash
 ```
 
-启动公信宝见证节点witness\_node
+### 启动witness\_node
 
 ```
 ./programs/witness_node/witness_node --data-dir=trusted_node --rpc-endpoint=127.0.0.1:28090 \
---p2p-endpoint=0.0.0.0:6789 --log-file --max-ops-per-account=2000 --partial-operations=true \
---data-transaction-lifetime=1 &
+--p2p-endpoint=0.0.0.0:6789 --log-file --max-ops-per-account=2000 &
 ```
 
-可使用--help 来查看命令参数
-
-其中--data-dir指定区块数据存储路径
-
---rpc-endpoint指定rpc服务地址和端口\(端口可修改\)，127.0.0.1限定本地访问rpc服务，若不限定本地访问，可指定0.0.0.0
-
---p2p-endpoint=0.0.0.0:6789 用于连接p2p网络，端口6789不可修改
-
---log-file 输出日志文件，若无此参数，日志输出到控制台
-
---max-ops-per-account 内存中为每个帐户保存交易历史的个数
-
---data-transaction-lifetime 数据交易对象在内存中的生命周期，单位为小时
+::: tip 友情提示
+- 同步区块大约需要 **20+小时**, 当然这和你的网络情况有一定关系
+- 在区块同步完成之前，你只需耐心等待，在此期间可以继续阅读文档
+:::
 
 
-&表示程序后台运行
+查看日志
 
-其它参数：
---replay-blockchain 重放所有已下载的区块并重建索引，比较耗时。当意外中断后重启会强制进行，所以尽量不要强制中断。
+``` bash
+tail -f trusted_node/logs/witness.log
+```
 
---resync-blockchain 删除所有已下载数据，重新同步区块链
+访问[GXChain区块浏览器](https://block.gxb.io/)查看最新区块。 节点同步完成后，日志看起来是这样的:
+
+``` bash
+2018-06-28T03:43:03 th_a:invoke handle_block         handle_block ] Got block: #10731531 time: 2018-06-28T03:43:03 latency: 60 ms from: miner11  irreversible: 10731513 (-18)           application.cpp:489
+2018-06-28T03:43:06 th_a:invoke handle_block         handle_block ] Got block: #10731532 time: 2018-06-28T03:43:06 latency: 16 ms from: taffy  irreversible: 10731515 (-17)         application.cpp:489
+2018-06-28T03:43:09 th_a:invoke handle_block         handle_block ] Got block: #10731533 time: 2018-06-28T03:43:09 latency: 49 ms from: david12  irreversible: 10731515 (-18)           application.cpp:489
+2018-06-28T03:43:12 th_a:invoke handle_block         handle_block ] Got block: #10731534 time: 2018-06-28T03:43:12 latency: 42 ms from: miner6  irreversible: 10731516 (-18)            application.cpp:489
+2018-06-28T03:43:15 th_a:invoke handle_block         handle_block ] Got block: #10731535 time: 2018-06-28T03:43:15 latency: 10 ms from: sakura  irreversible: 10731516 (-19)            application.cpp:489
+2018-06-28T03:43:18 th_a:invoke handle_block         handle_block ] Got block: #10731536 time: 2018-06-28T03:43:18 latency: 57 ms from: miner9  irreversible: 10731517 (-19)            application.cpp:489
+2018-06-28T03:43:21 th_a:invoke handle_block         handle_block ] Got block: #10731537 time: 2018-06-28T03:43:21 latency: 56 ms from: robin-green  irreversible: 10731517 (-20)           application.cpp:489
+2018-06-28T03:43:24 th_a:invoke handle_block         handle_block ] Got block: #10731538 time: 2018-06-28T03:43:24 latency: 17 ms from: kairos  irreversible: 10731522 (-16)            application.cpp:489
+2018-06-28T03:43:27 th_a:invoke handle_block         handle_block ] Got block: #10731539 time: 2018-06-28T03:43:27 latency: 21 ms from: dennis1  irreversible: 10731524 (-15)           application.cpp:489
+2018-06-28T03:43:30 th_a:invoke handle_block         handle_block ] Got block: #10731540 time: 2018-06-28T03:43:30 latency: 17 ms from: aaron  irreversible: 10731524 (-16)         application.cpp:489
+2018-06-28T03:43:33 th_a:invoke handle_block         handle_block ] Got block: #10731541 time: 2018-06-28T03:43:33 latency: 23 ms from: caitlin  irreversible: 10731526 (-15)           application.cpp:489
+```
 
 
-完全同步区块需要半天时间。可以通过后台日志文件witness\_node\_data\_dir/logs/witness.log可查看区块同步进度，访问[公信宝区块浏览器](https://block.gxb.io/)查看最新区块。区块同步完成后，可以运行命令行钱包。
-
-#### 运行命令行钱包cli\_wallet
-
-命令行钱包cli\_wallet连接witness\_node，调用witness通过28090提供的websocket服务。
+## 2. 创建见证人
+### 运行命令行钱包cli\_wallet
+区块同步完成后，可以运行命令行钱包。 命令行钱包cli\_wallet连接witness\_node，调用witness通过28090提供的websocket服务。
 
 ```
 ./programs/cli_wallet/cli_wallet -s ws://127.0.0.1:28090 \
@@ -87,13 +98,13 @@ locked >>> unlock <my_password>
 unlocked >>>
 ```
 
-### 2.向钱包导入账户和资金
+### 向钱包导入账户和资金
 
 将账户活跃权限私钥导入钱包。
 
 ```
-# <accountname> 为帐户名，<wif key> 为活跃权限私钥
-unlocked >>> import_key <accountname> <wif key>
+# accountname 替换为你的帐户名，key 替换为你的活跃权限私钥
+unlocked >>> import_key accountname key
 [a transaction in json format]
 
 # 查看钱包下的账号信息
@@ -101,25 +112,25 @@ unlocked >>> list_my_accounts
 [{
 "id": "1.2.15",
 ...
-"name": <accountname>,
+"name": accountname,
 ...
 ]
-unlocked >>> list_account_balances <accountname>
+unlocked >>> list_account_balances accountname
 XXXXXXX GXS
 ```
 
-### 3.将账户升级为终身会员（需要燃烧矿工费6 GXS, 该参数可由理事会投票调整）
+### 将账户升级为终身会员
 
 ```
-unlocked >>> upgrade_account <accountname> GXS true
+unlocked >>> upgrade_account accountname GXS true
 [a transaction in json format]
 ```
 
 [note] 矿工费用于网络记帐，系统会将收到的矿工费奖励给出块的见证人。
-### 4.建见证人，指定见证人的拥有者为你的帐户（需要燃烧矿工费1 GXS, 该参数可由理事会投票调整）
+### 创建见证人，指定见证人的拥有者为你的帐户
 
 ```
-unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
+unlocked >>> create_witness accountname "url-to-proposal" GXS true
 {
   "ref_block_num": 139,
   "ref_block_prefix": 3692461913,
@@ -146,15 +157,16 @@ unlocked >>> create_witness <accountname> "url-to-proposal" GXS true
 备注：“url-to-proposal” 为一个url，用于在区块中记录见证人。客户可以在显示证人名单时看到。
 "url-to-proposal"指定一个网页链接，可以介绍自己的情况，比如个人信息，对公信宝社区的贡献和影响力等等，可以更好的在社区拉票。
 
-### 5.由股东为新的见证人投票
+### 由股东为新的见证人投票
 
 见证人创建完成后，需要在社区拉票。由GXS股东通过轻钱包对新的见证人进行投票，选出自己信任的见证人，票数高的成为活跃见证人，并等到下一个维护间隔（10分钟，可调整），具备出块权限。另外，活跃见证人要求长期在线。
 
-### 6.查看见证人，运行见证人节点
+### 查看见证人，运行见证人节点
 
-查看<accountname>拥有的见证人：
+查看accountname拥有的见证人：
+
 ```
-unlocked >>> get_witness <accountname>
+unlocked >>> get_witness accountname
 {
   [...]
   "id": "1.6.10",   // 此处为见证人id
@@ -202,4 +214,9 @@ private-key = ["GXC73Zyj56MHUEiCbWfhfJWjXAUJafGUXmwGeciFxprU5QEv9mhMU",\
 ```
 Witness 1.6.10 production slot has arrived; generating a block now...
 Generated block #367 with timestamp 2017-08-05T20:46:30 at time 2017-08-05T20:46:30
+```
+
+## 3. 创建理事会
+```
+TODO
 ```
