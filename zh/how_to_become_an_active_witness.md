@@ -93,7 +93,7 @@ unlocked >>>
 
 ```
 # <accountname> 为帐户名，<wif key> 为活跃权限私钥
-unlocked >>> import_key <accountname> <wif key> true
+unlocked >>> import_key <accountname> <wif key>
 [a transaction in json format]
 
 # 查看钱包下的账号信息
