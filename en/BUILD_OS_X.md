@@ -23,16 +23,7 @@ cd boost_1_67_0 && chmod +x bootstrap.sh
 ./b2 --buildtype=complete install toolset=clang cxxflags="-arch x86_64" linkflags="-arch x86_64" 
 ```
 
-4. Install cmake
-```
-# if your cmake version >= 3.11, skip this step! 
-cd /tmp && wget https://cmake.org/files/v3.11/cmake-3.11.0-Linux-x86_64.sh
-mkdir -p /opt/cmake && chmod +x /tmp/cmake-3.11.0-Linux-x86_64.sh
-bash /tmp/cmake-3.11.0-Linux-x86_64.sh --prefix=/opt/cmake --skip-license
-ln -s /opt/cmake/bin/cmake /usr/local/bin/cmake
-```
-
-5. Install llvm with wasm
+4. Install llvm with wasm
 ```
 mkdir  ~/wasm-compiler
 cd ~/wasm-compiler
@@ -44,7 +35,7 @@ cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BU
 make -j4 install
 ```
 
-6. Build GXB-Core:
+5. Build GXB-Core:
 ```
 git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
