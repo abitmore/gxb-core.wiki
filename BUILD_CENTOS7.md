@@ -16,7 +16,7 @@ export LANG=en_US.UTF-8 ;
 bash ./script/gxchain_setup_dev_env_centos.sh ;
 ```
 
-##### Start Compile gxb-core
+#### Start Compile gxb-core
 ```
 export LLVM_DIR=${HOME}/opt/wasm/lib/cmake/llvm ;
 export BOOST_ROOT=${HOME}/opt/boost ;
