@@ -5,7 +5,7 @@ Ubuntu 14.04 LTS Build and Install Instructions
 1. Install clang 4.0
 ```
 sudo apt-get install software-properties-common
-apt-add-repository "deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main"
+sudo apt-add-repository "deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main"
 sudo apt-get update
 sudo apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 ```
