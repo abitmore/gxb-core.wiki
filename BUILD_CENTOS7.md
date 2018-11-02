@@ -1,7 +1,7 @@
 ### CentOS7 Build and Install Instructions
 ==========================================
 
-#### Download gxb-core sourcecode
+#### Download gxb-core SourceCode
 
 ```
 git clone https://github.com/gxchain/gxb-core ;
@@ -9,14 +9,14 @@ cd gxb-core && git checkout dev_master ;
 git submodule update --init --recursive ;
 ```
 
-#### setup develop ENV
+#### Setup Develop ENV
 ```
 cd gxb-core ;
 export LANG=en_US.UTF-8 ;
 bash ./script/gxchain_setup_dev_env_centos.sh ;
 ```
 
-##### start compile gxb-core
+##### Start Compile gxb-core
 ```
 export LLVM_DIR=${HOME}/opt/wasm/lib/cmake/llvm ;
 export BOOST_ROOT=${HOME}/opt/boost ;
