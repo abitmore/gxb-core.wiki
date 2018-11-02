@@ -17,6 +17,7 @@ bash ./script/gxchain_setup_dev_env_centos.sh ;
 ```
 
 #### Start Compile gxb-core
+##### CentOS7下编译非常吃内存，请保证至少8G内存并且最多不能超过2个编译进程(make -j2)，内存16G可以 make -j4
 ```
 export LLVM_DIR=${HOME}/opt/wasm/lib/cmake/llvm ;
 export BOOST_ROOT=${HOME}/opt/boost ;
