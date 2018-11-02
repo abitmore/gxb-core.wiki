@@ -23,7 +23,7 @@ export LLVM_DIR=${HOME}/opt/wasm/lib/cmake/llvm ;
 export BOOST_ROOT=${HOME}/opt/boost ;
 mkdir build && cd build ;
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-7/root/bin/g++ -DCMAKE_C_COMPILER=/opt/rh/devtoolset-7/root/bin/gcc -DWASM_ROOT=${HOME}/opt/wasm  -DOPENSSL_ROOT_DIR=/usr/include/openssl .. ;
-make -j4 ;
+make -j1 ;
 ```
 
 
