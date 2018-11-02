@@ -4,19 +4,19 @@ Ubuntu 14.04 LTS Build and Install Instructions
 
 1. Install clang 4.0
 ```
-apt-get install software-properties-common
+sudo apt-get install software-properties-common
 apt-add-repository "deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main"
-apt-get update
-apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
+sudo apt-get update
+sudo apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 ```
 
 2. Install dependencies:
 ```
-apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev
+sudo apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev
 
 add-apt-repository ppa:ubuntu-toolchain-r/test
-apt-get update
-apt-get install libstdc++-7-dev
+sudo apt-get update
+sudo apt-get install libstdc++-7-dev
 ```
 
 
