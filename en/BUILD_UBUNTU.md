@@ -12,7 +12,7 @@ sudo apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 
 2. Install dependencies:
 ```
-sudo apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev
+sudo apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev build-essential 
 
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
