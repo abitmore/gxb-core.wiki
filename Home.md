@@ -1,1 +1,1 @@
-Welcome to the gxb-core wiki!
+Technical document is available [here](https://docs.gxchain.org/)
