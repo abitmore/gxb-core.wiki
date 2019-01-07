@@ -1,1 +1,1 @@
-Technical document is available [here](https://docs.gxchain.org/)
+The Technical Docs of GXChain is available [here](https://docs.gxchain.org/)
