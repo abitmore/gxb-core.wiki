@@ -50,7 +50,7 @@ make -j4 install
 6. Build GXB-Core
 ```
 git clone https://github.com/gxchain/gxb-core
-cd gxb-core && git checkout dev_master
+cd gxb-core && git checkout master
 git submodule update --init --recursive
 
 export WASM_ROOT=~/opt/wasm
