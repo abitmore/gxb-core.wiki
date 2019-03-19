@@ -5,7 +5,7 @@
 
 ```
 git clone https://github.com/gxchain/gxb-core ;
-cd gxb-core && git checkout dev_master ;
+cd gxb-core && git checkout master ;
 git submodule update --init --recursive ;
 ```
 
