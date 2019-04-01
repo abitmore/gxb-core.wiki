@@ -40,6 +40,7 @@ make -j4 install
 mkdir ~/leveldb_dep
 cd ~/leveldb_dep
 git clone https://github.com/google/leveldb.git
+cd leveldb
 mkdir -p build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
 sudo make install
