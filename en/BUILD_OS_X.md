@@ -35,7 +35,17 @@ cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BU
 make -j4 install
 ```
 
-5. Build GXB-Core:
+5. Install leveldb
+```
+mkdir ~/leveldb_dep
+cd ~/leveldb_dep
+git clone https://github.com/google/leveldb.git
+mkdir -p build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
+sudo make install
+```
+
+6. Build GXB-Core:
 ```
 git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
