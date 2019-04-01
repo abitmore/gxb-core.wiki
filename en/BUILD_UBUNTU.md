@@ -46,8 +46,18 @@ cd .. && mkdir -p build && cd build
 cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BUILD= -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly -DCMAKE_BUILD_TYPE=Release ..
 make -j4 install
 ```
+6. Install leveldb
+```
+mkdir ~/leveldb_dep
+cd ~/leveldb_dep
+git clone https://github.com/google/leveldb.git
+cd leveldb
+mkdir -p build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
+sudo make install
+```
 
-6. Build GXB-Core
+7. Build GXB-Core
 ```
 git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
