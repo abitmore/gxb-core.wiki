@@ -35,7 +35,7 @@ cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BU
 make -j4 install
 ```
 
-5. Install leveldb
+5. Install leveldb（默认不用安装，如果需要使用txid反查插件，则安装）
 ```
 mkdir ~/leveldb_dep
 cd ~/leveldb_dep
