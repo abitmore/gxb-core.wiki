@@ -46,7 +46,7 @@ cd .. && mkdir -p build && cd build
 cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BUILD= -DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly -DCMAKE_BUILD_TYPE=Release ..
 make -j4 install
 ```
-6. Install leveldb
+6. Install leveldb（默认不用安装，如果需要使用txid反查插件，则安装）
 ```
 mkdir ~/leveldb_dep
 cd ~/leveldb_dep
