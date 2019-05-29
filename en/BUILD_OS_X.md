@@ -35,14 +35,26 @@ cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=~/opt/wasm -DLLVM_TARGETS_TO_BU
 make -j4 install
 ```
 
-5. Install leveldb（默认不用安装，如果需要使用txid反查插件，则安装）
+5. Install leveldb and snappy (It does not need to be installed by default unless you compile the plugin version）
+
 ```
-mkdir ~/leveldb_dep
-cd ~/leveldb_dep
-git clone https://github.com/google/leveldb.git
-cd leveldb
-mkdir -p build && cd build
-cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build .
+# install leveldb
+wget https://github.com/google/leveldb/archive/v1.20.tar.gz
+tar xvf v1.20.tar.gz
+rm -f v1.20.tar.gz
+cd leveldb-1.20
+make
+sudo scp -r out-static/lib* out-shared/lib* "/usr/local/lib"
+cd include
+sudo scp -r leveldb /usr/local/include
+sudo ldconfig
+```
+```
+# install snappy
+git clone https://github.com/google/snappy.git
+cd snappy
+mkdir build
+cd build && cmake ../ 
 sudo make install
 ```
 
