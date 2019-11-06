@@ -14,11 +14,11 @@ brew update
 brew install cmake wget git openssl autoconf automake doxygen libtool llvm@4
 ```
 
-3. Install boost 1.67
+3. Install boost 1.65
 ```
-wget https://dl.bintray.com/boostorg/release/1.67.0/source/boost_1_67_0.tar.gz -O  boost_1_67_0.tar.gz
-tar -zxvf boost_1_67_0.tar.gz
-cd boost_1_67_0 && chmod +x bootstrap.sh
+wget https://dl.bintray.com/boostorg/release/1.65.0/source/boost_1_65_0.tar.gz -O boost_1_65_0.tar.gz
+tar -zxvf boost_1_65_0.tar.gz
+cd boost_1_65_0 && chmod +x bootstrap.sh
 ./bootstrap.sh 
 ./b2 --buildtype=complete install toolset=clang cxxflags="-arch x86_64" linkflags="-arch x86_64" 
 ```
@@ -64,7 +64,7 @@ git clone https://github.com/gxchain/gxb-core
 cd gxb-core && git checkout master
 git submodule update --init --recursive
 
-export LLVM_DIR=/usr/local/Cellar/llvm@4/4.0.1/lib/cmake/llvm
+export LLVM_DIR=/usr/local/Cellar/llvm@4/4.0.1_1/lib/cmake/llvm
 export WASM_ROOT=~/opt/wasm
 mkdir -p build &&  cd build
 cmake -DLLVM_DIR=$LLVM_DIR -DWASM_ROOT=$WASM_ROOT -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl/include -DOPENSSL_LIBRARIES=/usr/local/opt/openssl/lib -DCMAKE_BUILD_TYPE=Release ..
