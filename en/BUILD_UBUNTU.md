@@ -1,4 +1,5 @@
 Ubuntu 14.04 LTS Build and Install Instructions
+(Ubuntu 18.04 is also possible, except some steps are different)
 
 ===============================
 
@@ -11,15 +12,23 @@ sudo apt-get install clang-4.0 lldb-4.0 libclang-4.0-dev
 ```
 
 2. Install dependencies:
+
+　Ubuntu 14.04
 ```
 sudo apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev openssl libreadline-dev autoconf libtool git ntp doxygen libc++-dev build-essential 
-
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
 sudo apt-get install libstdc++-7-dev
 ```
-
-
+　Ubuntu 18.04
+```
+sudo apt-get install wget make python-dev libbz2-dev libdb++-dev libdb-dev libssl-dev  libreadline-dev autoconf libtool git ntp doxygen libc++-dev build-essential zlib1g zlib1g-dev
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install libstdc++-7-dev
+curl https://www.openssl.org/source/old/1.0.1/openssl-1.0.1f.tar.gz | tar xz && cd openssl-1.0.1f && sudo ./config && sudo make && sudo make install
+sudo ln -sf /usr/local/ssl/bin/openssl `which openssl`
+```
 3. Install cmake
 ```
 cd /tmp && wget https://cmake.org/files/v3.11/cmake-3.11.0-Linux-x86_64.sh
